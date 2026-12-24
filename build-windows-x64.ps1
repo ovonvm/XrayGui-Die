@@ -39,8 +39,6 @@ if ($LASTEXITCODE -ne 0) { throw 'dotnet publish failed.' }
 Copy-Item $CoreBinDirectory (Join-Path $publish 'bin') -Recurse -Force
 Get-ChildItem $publish -Recurse -Filter '*.pdb' | Remove-Item -Force
 
-Copy-Item (Join-Path $root 'LICENSE') (Join-Path $publish 'LICENSE') -Force
-
 Copy-Item (Join-Path $publish '*') $stage -Recurse -Force
 if (Test-Path $zip) { Remove-Item $zip -Force }
 Add-Type -AssemblyName System.IO.Compression
