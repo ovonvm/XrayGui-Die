@@ -39,18 +39,7 @@ if ($LASTEXITCODE -ne 0) { throw 'dotnet publish failed.' }
 Copy-Item $CoreBinDirectory (Join-Path $publish 'bin') -Recurse -Force
 Get-ChildItem $publish -Recurse -Filter '*.pdb' | Remove-Item -Force
 
-@'
-Xui-Die V7.25.6 — Avalonia Desktop（Windows x64）
-Windows x64 自包含试构建（未签名）
-
-启动：双击 Xui-Die.exe。运行时已包含在单文件中，不需要另装 .NET。
-首次启动会生成 guiConfigs / guiLogs / guiTemps；本包不附带个人配置。
-bin/ 包含上游 v2rayN-core-bin 的 Xray、sing-box、mihomo、geo/规则文件。
-
-本包未做代码签名，Windows SmartScreen 可能提示未知发布者；请只从可信来源取得后运行。
-当前版本使用 Xui-Die 品牌与绿色 X 图标。
-原项目：https://github.com/2dust/v2rayN （GPL-3.0）
-'@ | Set-Content (Join-Path $publish 'README.txt') -Encoding utf8
+Copy-Item (Join-Path $root 'LICENSE') (Join-Path $publish 'LICENSE') -Force
 
 Copy-Item (Join-Path $publish '*') $stage -Recurse -Force
 if (Test-Path $zip) { Remove-Item $zip -Force }
