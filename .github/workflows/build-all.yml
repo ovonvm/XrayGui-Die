@@ -1,0 +1,39 @@
+name: release all platforms (Avalonia Desktop)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        required: false
+        type: string
+
+permissions:
+  actions: write
+  contents: write
+
+jobs:
+  dispatch:
+    name: dispatch ${{ matrix.workflow }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        workflow:
+          - build-windows-desktop.yml
+          - build-linux.yml
+          - build-osx.yml
+    steps:
+      - name: Trigger ${{ matrix.workflow }}
+        if: inputs.release_tag != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WORKFLOW: ${{ matrix.workflow }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          jq -n --arg ref master --arg tag "$RELEASE_TAG" \
+            '{ref:$ref,inputs:{release_tag:$tag}}' > payload.json
+          curl -fsS -X POST \
+            -H "Accept: application/vnd.github.v3+json" \
+            -H "Authorization: token $GH_TOKEN" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/$WORKFLOW/dispatches" \
+            --data @payload.json
