@@ -1,0 +1,81 @@
+<Window Classes="xui xui-dialog"
+    x:Class="v2rayN.Desktop.Views.GlobalHotkeySettingWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    Title="{x:Static resx:ResUI.menuGlobalHotkeySetting}"
+    Width="780"
+    Height="480"
+    MinWidth="680"
+    MinHeight="420"
+    x:DataType="vms:GlobalHotkeySettingViewModel"
+    Design.DataContext="{x:Static dd:DesignData.GlobalHotkeySetting}"
+    ShowInTaskbar="False"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Grid Margin="24" RowDefinitions="Auto,*,Auto">
+        <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,16">
+            <TextBlock Classes="xui-title" FontSize="20" Text="{x:Static resx:ResUI.menuGlobalHotkeySetting}" />
+            <TextBlock Classes="xui-muted" Text="{x:Static resx:ResUI.TbGlobalHotkeySettingTip}" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Border Classes="xui-card" Padding="18,16" VerticalAlignment="Top">
+                <Grid
+                    x:Name="gridText"
+                    ColumnDefinitions="*,*"
+                    ColumnSpacing="18"
+                    RowDefinitions="Auto,Auto,Auto"
+                    RowSpacing="14">
+                    <StackPanel Grid.Row="0" Grid.Column="0" Spacing="6">
+                        <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.TbDisplayGUI}" />
+                        <TextBox
+                            x:Name="txtGlobalHotkey0"
+                            PlaceholderText="按下组合键"
+                            IsReadOnly="True" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="0" Grid.Column="1" Spacing="6">
+                        <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.TbClearSystemProxy}" />
+                        <TextBox
+                            x:Name="txtGlobalHotkey1"
+                            PlaceholderText="按下组合键"
+                            IsReadOnly="True" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Grid.Column="0" Spacing="6">
+                        <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.TbSetSystemProxy}" />
+                        <TextBox
+                            x:Name="txtGlobalHotkey2"
+                            PlaceholderText="按下组合键"
+                            IsReadOnly="True" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Grid.Column="1" Spacing="6">
+                        <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.TbNotChangeSystemProxy}" />
+                        <TextBox
+                            x:Name="txtGlobalHotkey3"
+                            PlaceholderText="按下组合键"
+                            IsReadOnly="True" />
+                    </StackPanel>
+                    <StackPanel Grid.Row="2" Grid.Column="0" Spacing="6">
+                        <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.TbSystemProxyPac}" />
+                        <TextBox
+                            x:Name="txtGlobalHotkey4"
+                            PlaceholderText="按下组合键"
+                            IsReadOnly="True" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </ScrollViewer>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,16,0,0">
+            <Button x:Name="btnReset" Classes="xui-soft" MinWidth="88" Content="{x:Static resx:ResUI.TbReset}" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button x:Name="btnCancel" Classes="xui-soft" MinWidth="88" Content="{x:Static resx:ResUI.TbCancel}" IsCancel="True" />
+                <Button x:Name="btnSave" Classes="xui-primary" MinWidth="88" Content="{x:Static resx:ResUI.TbConfirm}" IsDefault="True" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

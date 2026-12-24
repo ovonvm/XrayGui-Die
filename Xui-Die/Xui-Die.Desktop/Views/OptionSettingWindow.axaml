@@ -1,0 +1,683 @@
+<Window
+    Classes="xui xui-dialog"
+    x:Class="v2rayN.Desktop.Views.OptionSettingWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    Title="{x:Static resx:ResUI.menuSetting}"
+    Width="1080"
+    Height="760"
+    MinWidth="960"
+    MinHeight="640"
+    x:DataType="vms:OptionSettingViewModel"
+    Design.DataContext="{x:Static dd:DesignData.OptionSetting}"
+    ShowInTaskbar="False"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Window.Styles>
+        <Style Selector="TextBlock.opt-h">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+        </Style>
+    </Window.Styles>
+
+    <Grid Margin="24,18,24,16" RowDefinitions="Auto,*,Auto" RowSpacing="8">
+        <StackPanel Grid.Row="0" Spacing="2">
+            <TextBlock FontSize="22" FontWeight="SemiBold" Text="{x:Static resx:ResUI.menuSetting}" />
+            <TextBlock Classes="xui-muted" Text="按需调整端口、路由、系统代理与核心参数。" />
+        </StackPanel>
+
+        <TabControl
+            Grid.Row="1"
+            HorizontalContentAlignment="Stretch"
+            VerticalContentAlignment="Stretch">
+            <TabItem Header="{x:Static resx:ResUI.TbSettingsCore}">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="0,10,0,8" ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <StackPanel Grid.Column="0" Spacing="12">
+                            <Border Classes="xui-card" Padding="16,14">
+                                <StackPanel Spacing="9">
+                                    <TextBlock Classes="opt-h" Text="本地监听" />
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsSocksPort}" />
+                                        <TextBox
+                                            x:Name="txtlocalPort"
+                                            Classes="xui-input"
+                                            HorizontalAlignment="Left"
+                                            Width="200" />
+                                        <TextBlock
+                                            Classes="xui-muted"
+                                            TextWrapping="Wrap"
+                                            Text="{x:Static resx:ResUI.TbSettingsSocksPortTip}" />
+                                    </StackPanel>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsSecondLocalPortEnabled}" />
+                                        <ToggleSwitch x:Name="togSecondLocalPortEnabled" Grid.Column="1" Classes="xui-switch" />
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsUdpEnabled}" />
+                                        <ToggleSwitch x:Name="togudpEnabled" Grid.Column="1" Classes="xui-switch" />
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsAllowLAN}" />
+                                        <ToggleSwitch x:Name="togAllowLANConn" Grid.Column="1" Classes="xui-switch" />
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsNewPort4LAN}" />
+                                        <ToggleSwitch x:Name="togNewPort4LAN" Grid.Column="1" Classes="xui-switch" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Classes="xui-card" Padding="16,14">
+                                <StackPanel Spacing="9">
+                                    <TextBlock Classes="opt-h" Text="本地认证" />
+                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                        <StackPanel Spacing="3">
+                                            <TextBlock Text="{x:Static resx:ResUI.TbSettingsUser}" />
+                                            <TextBox x:Name="txtuser" Classes="xui-input" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Spacing="3">
+                                            <TextBlock Text="{x:Static resx:ResUI.TbSettingsPass}" />
+                                            <TextBox x:Name="txtpass" Classes="xui-input" />
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Classes="xui-card" Padding="16,14">
+                                <StackPanel Spacing="9">
+                                    <TextBlock Classes="opt-h" Text="流量探测与路由" />
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsSniffingEnabled}" />
+                                        <ToggleSwitch x:Name="togsniffingEnabled" Grid.Column="1" Classes="xui-switch" />
+                                    </Grid>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsDestOverride}" />
+                                        <ListBox
+                                            x:Name="clbdestOverride"
+                                            HorizontalAlignment="Left"
+                                            SelectionMode="Multiple,Toggle"
+                                            Theme="{DynamicResource CardCheckGroupListBox}" />
+                                    </StackPanel>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsRouteOnly}" />
+                                        <ToggleSwitch x:Name="togrouteOnly" Grid.Column="1" Classes="xui-switch" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Classes="xui-card" Padding="16,14">
+                                <StackPanel Spacing="9">
+                                    <TextBlock Classes="opt-h" Text="日志" />
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsLogEnabledToFile}" />
+                                        <ToggleSwitch x:Name="toglogEnabled" Grid.Column="1" Classes="xui-switch" />
+                                    </Grid>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsLogLevel}" />
+                                        <ComboBox x:Name="cmbloglevel" Classes="xui-combo" HorizontalAlignment="Left" Width="220" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Spacing="12">
+                            <Border Classes="xui-card" Padding="16,14">
+                                <StackPanel Spacing="9">
+                                    <TextBlock Classes="opt-h" Text="默认传输参数" />
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsDefFingerprint}" />
+                                        <ComboBox x:Name="cmbdefFingerprint" Classes="xui-combo" Width="220" HorizontalAlignment="Left" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsDefUserAgent}" />
+                                        <ComboBox x:Name="cmbdefUserAgent" Classes="xui-combo" />
+                                        <TextBlock
+                                            Classes="xui-muted"
+                                            TextWrapping="Wrap"
+                                            Text="{x:Static resx:ResUI.TbSettingsDefUserAgentTips}" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsMux4SboxProtocol}" />
+                                        <ComboBox x:Name="cmbmux4SboxProtocol" Classes="xui-combo" Width="220" HorizontalAlignment="Left" />
+                                    </StackPanel>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsEnableCacheFile4Sbox}" />
+                                        <ToggleSwitch x:Name="togenableCacheFile4Sbox" Grid.Column="1" Classes="xui-switch" />
+                                    </Grid>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsHysteriaBandwidth}" />
+                                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                            <TextBox x:Name="txtUpMbps" Classes="xui-input" PlaceholderText="Up" />
+                                            <TextBox x:Name="txtDownMbps" Grid.Column="1" Classes="xui-input" PlaceholderText="Down" />
+                                        </Grid>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Classes="xui-card" Padding="16,14">
+                                <StackPanel Spacing="9">
+                                    <TextBlock Classes="opt-h" Text="分片" />
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsEnableFragment}" />
+                                        <ToggleSwitch x:Name="togenableFragment" Grid.Column="1" Classes="xui-switch" />
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <StackPanel Spacing="2">
+                                            <TextBlock Text="{x:Static resx:ResUI.TbEnableFinalFragment}" />
+                                            <TextBlock
+                                                Classes="xui-muted"
+                                                TextWrapping="Wrap"
+                                                Text="{x:Static resx:ResUI.TbEnableFinalFragmentTip}" />
+                                        </StackPanel>
+                                        <ToggleSwitch x:Name="togenableFinalFragment" Grid.Column="1" Classes="xui-switch" />
+                                    </Grid>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsFragmentPackets}" />
+                                        <ComboBox x:Name="cmbFragmentPackets" Classes="xui-combo" Width="220" HorizontalAlignment="Left" />
+                                        <TextBlock
+                                            Classes="xui-muted"
+                                            TextWrapping="Wrap"
+                                            Text="{x:Static resx:ResUI.TbSettingsFragmentPacketsTip}" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsFragmentLength}" />
+                                        <TextBox
+                                            x:Name="txtFragmentLengths"
+                                            Classes="xui-input"
+                                            Width="160"
+                                            HorizontalAlignment="Left"
+                                            PlaceholderText="50-100" />
+                                        <TextBlock
+                                            Classes="xui-muted"
+                                            TextWrapping="Wrap"
+                                            Text="{x:Static resx:ResUI.TbSettingsFragmentLengthTip}" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsFragmentInterval}" />
+                                        <TextBox
+                                            x:Name="txtFragmentDelays"
+                                            Classes="xui-input"
+                                            Width="160"
+                                            HorizontalAlignment="Left"
+                                            PlaceholderText="10-20" />
+                                        <TextBlock
+                                            Classes="xui-muted"
+                                            TextWrapping="Wrap"
+                                            Text="{x:Static resx:ResUI.TbSettingsFragmentIntervalTip}" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsFragmentMaxSplit}" />
+                                        <TextBox
+                                            x:Name="txtFragmentMaxSplit"
+                                            Classes="xui-input"
+                                            Width="160"
+                                            HorizontalAlignment="Left"
+                                            PlaceholderText="0" />
+                                        <TextBlock
+                                            Classes="xui-muted"
+                                            TextWrapping="Wrap"
+                                            Text="{x:Static resx:ResUI.TbSettingsFragmentMaxSplitTip}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Classes="xui-card" Padding="16,14">
+                                <StackPanel Spacing="9">
+                                    <TextBlock Classes="opt-h" Text="连接与 Xray Mux" />
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsBindInterface}" />
+                                        <TextBox x:Name="txtbindInterface" Classes="xui-input" Width="240" HorizontalAlignment="Left" />
+                                        <TextBlock
+                                            Classes="xui-muted"
+                                            TextWrapping="Wrap"
+                                            Text="{x:Static resx:ResUI.TbSettingsBindInterfaceTip}" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsSendThrough}" />
+                                        <TextBox
+                                            x:Name="txtsendThrough"
+                                            Classes="xui-input"
+                                            Width="240"
+                                            HorizontalAlignment="Left"
+                                            PlaceholderText="0.0.0.0" />
+                                        <TextBlock
+                                            Classes="xui-muted"
+                                            TextWrapping="Wrap"
+                                            Text="{x:Static resx:ResUI.TbSettingsSendThroughTip}" />
+                                    </StackPanel>
+                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                        <StackPanel Spacing="3">
+                                            <TextBlock Text="{x:Static resx:ResUI.TbSettingsMux4RayConcurrency}" />
+                                            <TextBox
+                                                x:Name="txtmux4RayConcurrency"
+                                                Classes="xui-input"
+                                                PlaceholderText="8" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Spacing="3">
+                                            <TextBlock Text="{x:Static resx:ResUI.TbSettingsMux4RayXudpConcurrency}" />
+                                            <TextBox
+                                                x:Name="txtmux4RayXudpConcurrency"
+                                                Classes="xui-input"
+                                                PlaceholderText="16" />
+                                        </StackPanel>
+                                    </Grid>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsMux4RayXudpProxyUDP443}" />
+                                        <ComboBox x:Name="cmbmux4RayXudpProxyUDP443" Classes="xui-combo" Width="220" HorizontalAlignment="Left" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{x:Static resx:ResUI.TbSettingsN}">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="0,10,0,8" ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <StackPanel Grid.Column="0" Spacing="12">
+                            <Border Classes="xui-card" Padding="16,14">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Classes="opt-h" Text="启动与窗口行为" />
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" IsVisible="{Binding BlIsWindows}">
+                                        <StackPanel Spacing="2">
+                                            <TextBlock x:Name="tbAutoRun" Text="{x:Static resx:ResUI.TbSettingsStartBoot}" />
+                                            <TextBlock
+                                                Classes="xui-muted"
+                                                TextWrapping="Wrap"
+                                                Text="{x:Static resx:ResUI.TbSettingsStartBootTip}" />
+                                        </StackPanel>
+                                        <ToggleSwitch x:Name="togAutoRun" Grid.Column="1" Classes="xui-switch" />
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsAutoHideStartup}" />
+                                        <ToggleSwitch x:Name="togAutoHideStartup" Grid.Column="1" Classes="xui-switch" />
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsDisplayRealTimeSpeed}" />
+                                        <ToggleSwitch x:Name="togDisplayRealTimeSpeed" Grid.Column="1" Classes="xui-switch" />
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsStatistics}" />
+                                        <ToggleSwitch x:Name="togEnableStatistics" Grid.Column="1" Classes="xui-switch" />
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsKeepOlderDedupl}" />
+                                        <ToggleSwitch x:Name="togKeepOlderDedupl" Grid.Column="1" Classes="xui-switch" />
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsEnableDragDropSort}" />
+                                        <ToggleSwitch x:Name="togEnableDragDropSort" Grid.Column="1" Classes="xui-switch" />
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsDoubleClick2Activate}" />
+                                        <ToggleSwitch x:Name="togDoubleClick2Activate" Grid.Column="1" Classes="xui-switch" />
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" IsVisible="{Binding BlIsLinux}">
+                                        <StackPanel Spacing="2">
+                                            <TextBlock Text="{x:Static resx:ResUI.TbSettingsHide2TrayWhenClose}" />
+                                            <TextBlock
+                                                Classes="xui-muted"
+                                                TextWrapping="Wrap"
+                                                Text="{x:Static resx:ResUI.TbSettingsHide2TrayWhenCloseTip}" />
+                                        </StackPanel>
+                                        <ToggleSwitch x:Name="togHide2TrayWhenClose" Grid.Column="1" Classes="xui-switch" />
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12" IsVisible="{Binding BlIsIsMacOS}">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsMacOSShowInDock}" />
+                                        <ToggleSwitch x:Name="togMacOSShowInDock" Grid.Column="1" Classes="xui-switch" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Classes="xui-card" Padding="16,14">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Classes="opt-h" Text="界面与字体" />
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsCurrentFontFamily}" />
+                                        <ComboBox x:Name="cmbcurrentFontFamily" Classes="xui-combo" IsEditable="True" />
+                                        <TextBlock
+                                            Classes="xui-muted"
+                                            TextWrapping="Wrap"
+                                            Text="{x:Static resx:ResUI.TbSettingsCurrentFontFamilyLinuxTip}" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsMainGirdOrientation}" />
+                                        <ComboBox x:Name="cmbMainGirdOrientation" Classes="xui-combo" Width="240" HorizontalAlignment="Left" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Classes="xui-card" Padding="16,14">
+                                <StackPanel Spacing="3">
+                                    <TextBlock Classes="opt-h" Text="证书" />
+                                    <TextBlock Text="{x:Static resx:ResUI.TbRootCertificateProvider}" />
+                                    <ComboBox x:Name="cmbRootCertificateProvider" Classes="xui-combo" />
+                                    <TextBlock
+                                        Classes="xui-muted"
+                                        TextWrapping="Wrap"
+                                        Text="{x:Static resx:ResUI.TbRootCertificateProviderTip}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Spacing="12">
+                            <Border Classes="xui-card" Padding="16,14">
+                                <StackPanel Spacing="9">
+                                    <TextBlock Classes="opt-h" Text="测速与订阅" />
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsMixedConcurrencyCount}" />
+                                        <ComboBox x:Name="cmbMixedConcurrencyCount" Classes="xui-combo" Width="220" HorizontalAlignment="Left" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsSpeedTestTimeout}" />
+                                        <ComboBox x:Name="cmbSpeedTestTimeout" Classes="xui-combo" Width="220" HorizontalAlignment="Left" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsSpeedTestUrl}" />
+                                        <ComboBox x:Name="cmbSpeedTestUrl" Classes="xui-combo" IsEditable="True" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsSpeedPingTestUrl}" />
+                                        <ComboBox x:Name="cmbSpeedPingTestUrl" Classes="xui-combo" IsEditable="True" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsUdpTestUrl}" />
+                                        <ComboBox x:Name="cmbUdpTestTarget" Classes="xui-combo" IsEditable="True" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsIPAPIUrl}" />
+                                        <ComboBox x:Name="cmbIPAPIUrl" Classes="xui-combo" IsEditable="True" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsSubConvert}" />
+                                        <ComboBox x:Name="cmbSubConvertUrl" Classes="xui-combo" IsEditable="True" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Classes="xui-card" Padding="16,14">
+                                <StackPanel Spacing="9">
+                                    <TextBlock Classes="opt-h" Text="Geo 数据来源" />
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsAutoUpdateInterval}" />
+                                        <TextBox
+                                            x:Name="txtautoUpdateInterval"
+                                            Classes="xui-input"
+                                            Width="220"
+                                            HorizontalAlignment="Left" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsGeoFilesSource}" />
+                                        <ComboBox x:Name="cmbGetFilesSourceUrl" Classes="xui-combo" IsEditable="True" />
+                                        <TextBlock
+                                            Classes="xui-muted"
+                                            TextWrapping="Wrap"
+                                            Text="{x:Static resx:ResUI.TbSettingsChinaUserTip}" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsSrsFilesSource}" />
+                                        <ComboBox x:Name="cmbSrsFilesSourceUrl" Classes="xui-combo" IsEditable="True" />
+                                        <TextBlock
+                                            Classes="xui-muted"
+                                            TextWrapping="Wrap"
+                                            Text="{x:Static resx:ResUI.TbSettingsChinaUserTip}" />
+                                    </StackPanel>
+                                    <StackPanel Spacing="3">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbSettingsRoutingRulesSource}" />
+                                        <ComboBox x:Name="cmbRoutingRulesSourceUrl" Classes="xui-combo" IsEditable="True" />
+                                        <TextBlock
+                                            Classes="xui-muted"
+                                            TextWrapping="Wrap"
+                                            Text="{x:Static resx:ResUI.TbSettingsChinaUserTip}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Name="tabSystemproxy" Header="{x:Static resx:ResUI.TbSettingsSystemproxy}">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,10,0,8" Spacing="12">
+                        <Border Classes="xui-card" Padding="16,14">
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="opt-h" Text="不走代理的地址" />
+                                <TextBlock
+                                    Classes="xui-muted"
+                                    TextWrapping="Wrap"
+                                    IsVisible="{Binding BlIsWindows}"
+                                    Text="{x:Static resx:ResUI.TbSettingsExceptionTip}" />
+                                <TextBlock
+                                    Classes="xui-muted"
+                                    TextWrapping="Wrap"
+                                    IsVisible="{Binding BlIsNonWindows}"
+                                    Text="{x:Static resx:ResUI.TbSettingsExceptionTip2}" />
+                                <TextBox
+                                    x:Name="txtsystemProxyExceptions"
+                                    Classes="xui-input"
+                                    AcceptsReturn="True"
+                                    Height="180"
+                                    TextWrapping="Wrap"
+                                    VerticalContentAlignment="Top" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Classes="xui-card" Padding="16,14" IsVisible="{Binding BlIsWindows}">
+                            <StackPanel Spacing="10">
+                                <TextBlock Classes="opt-h" Text="Windows 系统代理" />
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <TextBlock Text="{x:Static resx:ResUI.TbSettingsNotProxyLocalAddress}" />
+                                    <ToggleSwitch x:Name="tognotProxyLocalAddress" Grid.Column="1" Classes="xui-switch" />
+                                </Grid>
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="{x:Static resx:ResUI.TbSettingsAdvancedProtocol}" />
+                                    <ComboBox x:Name="cmbsystemProxyAdvancedProtocol" Classes="xui-combo" />
+                                </StackPanel>
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="{x:Static resx:ResUI.TbSettingsCustomSystemProxyPacPath}" />
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                        <TextBox
+                                            x:Name="txtCustomSystemProxyPacPath"
+                                            Classes="xui-input"
+                                            PlaceholderText="pac.txt" />
+                                        <Button
+                                            x:Name="btnBrowseCustomSystemProxyPacPath"
+                                            Grid.Column="1"
+                                            Classes="xui-soft"
+                                            Content="{x:Static resx:ResUI.TbBrowse}" />
+                                    </Grid>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Classes="xui-card" Padding="16,14" IsVisible="{Binding BlIsNonWindows}">
+                            <StackPanel Spacing="3">
+                                <TextBlock Classes="opt-h" Text="系统代理脚本" />
+                                <TextBlock Text="{x:Static resx:ResUI.TbSettingsCustomSystemProxyScriptPath}" />
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <TextBox
+                                        x:Name="txtCustomSystemProxyScriptPath"
+                                        Classes="xui-input"
+                                        PlaceholderText="proxy_set.sh" />
+                                    <Button
+                                        x:Name="btnBrowseCustomSystemProxyScriptPath"
+                                        Grid.Column="1"
+                                        Classes="xui-soft"
+                                        Content="{x:Static resx:ResUI.TbBrowse}" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{x:Static resx:ResUI.TbSettingsTunMode}">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="0,10,0,8" ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Border Grid.Column="0" Classes="xui-card" Padding="16,14" VerticalAlignment="Top">
+                            <StackPanel Spacing="10">
+                                <TextBlock Classes="opt-h" Text="路由与协议" />
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <TextBlock Text="{x:Static resx:ResUI.TbSettingsTunAutoRoute}" />
+                                    <ToggleSwitch x:Name="togAutoRoute" Grid.Column="1" Classes="xui-switch" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <TextBlock Text="{x:Static resx:ResUI.TbSettingsTunStrictRoute}" />
+                                    <ToggleSwitch x:Name="togStrictRoute" Grid.Column="1" Classes="xui-switch" />
+                                </Grid>
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="{x:Static resx:ResUI.TbSettingsTunStack}" />
+                                    <ComboBox x:Name="cmbStack" Classes="xui-combo" Width="220" HorizontalAlignment="Left" />
+                                </StackPanel>
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="{x:Static resx:ResUI.TbMtu}" />
+                                    <ComboBox x:Name="cmbMtu" Classes="xui-combo" Width="220" HorizontalAlignment="Left" IsEditable="True" />
+                                </StackPanel>
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="{x:Static resx:ResUI.TbIcmpRoutingPolicy}" />
+                                    <ComboBox x:Name="cmbIcmpRoutingPolicy" Classes="xui-combo" Width="220" HorizontalAlignment="Left" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1" Classes="xui-card" Padding="16,14" VerticalAlignment="Top">
+                            <StackPanel Spacing="10">
+                                <TextBlock Classes="opt-h" Text="地址与保护" />
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <TextBlock Text="{x:Static resx:ResUI.TbSettingsEnableIPv6Address}" />
+                                    <ToggleSwitch x:Name="togEnableIPv6Address" Grid.Column="1" Classes="xui-switch" />
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <StackPanel Spacing="2">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbLegacyProtect}" />
+                                        <TextBlock
+                                            Classes="xui-muted"
+                                            TextWrapping="Wrap"
+                                            Text="{x:Static resx:ResUI.TbLegacyProtectTip}" />
+                                    </StackPanel>
+                                    <ToggleSwitch x:Name="togEnableLegacyProtect" Grid.Column="1" Classes="xui-switch" />
+                                </Grid>
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="{x:Static resx:ResUI.TbRouteExcludeAddress}" />
+                                    <TextBox
+                                        x:Name="txtRouteExcludeAddress"
+                                        Classes="xui-input"
+                                        AcceptsReturn="True"
+                                        Height="110"
+                                        TextWrapping="Wrap"
+                                        VerticalContentAlignment="Top" />
+                                    <TextBlock
+                                        Classes="xui-muted"
+                                        TextWrapping="Wrap"
+                                        Text="{x:Static resx:ResUI.TbRouteExcludeAddressTip}" />
+                                </StackPanel>
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="{x:Static resx:ResUI.TbIpv4Address}" />
+                                    <ComboBox x:Name="cmbIpv4Address" Classes="xui-combo" Width="220" HorizontalAlignment="Left" />
+                                </StackPanel>
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="{x:Static resx:ResUI.TbIpv6Address}" />
+                                    <ComboBox x:Name="cmbIpv6Address" Classes="xui-combo" Width="220" HorizontalAlignment="Left" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="{x:Static resx:ResUI.TbSettingsCoreType}">
+                <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,10,0,8" Spacing="10">
+                        <TextBlock Classes="xui-muted" Text="为各协议指定默认的核心类型。" />
+                        <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                            <Border Grid.Row="0" Grid.Column="0" Classes="xui-card" Padding="14,12">
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="VMess" FontWeight="SemiBold" />
+                                    <ComboBox x:Name="cmbCoreType1" Classes="xui-combo" />
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="1" Classes="xui-card" Padding="14,12">
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="Custom Pre" FontWeight="SemiBold" />
+                                    <ComboBox x:Name="cmbCoreType2" Classes="xui-combo" />
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="0" Grid.Column="2" Classes="xui-card" Padding="14,12">
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="Shadowsocks" FontWeight="SemiBold" />
+                                    <ComboBox x:Name="cmbCoreType3" Classes="xui-combo" />
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="0" Classes="xui-card" Padding="14,12">
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="Socks" FontWeight="SemiBold" />
+                                    <ComboBox x:Name="cmbCoreType4" Classes="xui-combo" />
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="1" Classes="xui-card" Padding="14,12">
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="VLESS" FontWeight="SemiBold" />
+                                    <ComboBox x:Name="cmbCoreType5" Classes="xui-combo" />
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="2" Classes="xui-card" Padding="14,12">
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="Trojan" FontWeight="SemiBold" />
+                                    <ComboBox x:Name="cmbCoreType6" Classes="xui-combo" />
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="2" Grid.Column="0" Classes="xui-card" Padding="14,12">
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="Hysteria2" FontWeight="SemiBold" />
+                                    <ComboBox x:Name="cmbCoreType7" Classes="xui-combo" />
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="2" Grid.Column="1" Classes="xui-card" Padding="14,12">
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="Wireguard" FontWeight="SemiBold" />
+                                    <ComboBox x:Name="cmbCoreType9" Classes="xui-combo" />
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Row="2" Grid.Column="2" Classes="xui-card" Padding="14,12">
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="MASQUE" FontWeight="SemiBold" />
+                                    <ComboBox x:Name="cmbCoreType14" Classes="xui-combo" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+            <TextBlock
+                Classes="xui-muted"
+                VerticalAlignment="Center"
+                Text="更改在点击“确定”后保存。" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button
+                    x:Name="btnCancel"
+                    MinWidth="88"
+                    Classes="xui-soft"
+                    Content="{x:Static resx:ResUI.TbCancel}"
+                    IsCancel="True" />
+                <Button
+                    x:Name="btnSave"
+                    MinWidth="88"
+                    Classes="xui-primary"
+                    Content="{x:Static resx:ResUI.TbConfirm}"
+                    IsDefault="True" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

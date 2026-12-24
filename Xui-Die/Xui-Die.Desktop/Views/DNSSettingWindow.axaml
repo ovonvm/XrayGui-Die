@@ -1,0 +1,659 @@
+<Window Classes="xui xui-dialog"
+    x:Class="v2rayN.Desktop.Views.DNSSettingWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:local="using:v2rayN.Desktop.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    Title="{x:Static resx:ResUI.menuDNSSetting}"
+    Width="1040"
+    Height="760"
+    MinWidth="900"
+    MinHeight="620"
+    x:DataType="vms:DNSSettingViewModel"
+    Design.DataContext="{x:Static dd:DesignData.DNSSetting}"
+    ShowInTaskbar="False"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Grid Margin="24,20,24,16" RowDefinitions="Auto,*,Auto">
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
+            <TextBlock Classes="xui-title" FontSize="22" Text="{x:Static resx:ResUI.menuDNSSetting}" />
+            <TextBlock
+                Classes="xui-muted"
+                Margin="0,4,0,0"
+                Text="设置上游 DNS、解析策略与自定义 DNS 配置。" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Classes="xui-card" Padding="16,10,16,12">
+            <TabControl HorizontalContentAlignment="Stretch">
+                <TabItem Header="{x:Static resx:ResUI.ThBasicDNSSettings}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <Grid
+                            x:Name="gridBasicDNSSettings"
+                            Margin="4,14,20,8"
+                            ColumnDefinitions="250,340,*"
+                            RowDefinitions="Auto,Auto,Auto,Auto,12,Auto,Auto,Auto,Auto,Auto,Auto">
+                            <TextBlock
+                                x:Name="txtBasicDNSSettingsInvalid"
+                                Grid.Row="0"
+                                Grid.ColumnSpan="3"
+                                Margin="0,0,0,8"
+                                VerticalAlignment="Center"
+                                Foreground="{DynamicResource XuiErr}"
+                                Text="{x:Static resx:ResUI.TbCustomDNSEnabledPageInvalid}" />
+
+                            <TextBlock
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                Classes="xui-label"
+                                Margin="0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbDomesticDNS}" />
+                            <ComboBox
+                                x:Name="cmbDirectDNS"
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Width="320"
+                                Margin="0,4"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                IsEditable="True" />
+                            <TextBlock
+                                Grid.Row="1"
+                                Grid.Column="2"
+                                Classes="xui-muted"
+                                Margin="8,4,0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbDomesticDNSTips}"
+                                TextWrapping="Wrap" />
+
+                            <TextBlock
+                                Grid.Row="2"
+                                Grid.Column="0"
+                                Classes="xui-label"
+                                Margin="0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbRemoteDNS}" />
+                            <ComboBox
+                                x:Name="cmbRemoteDNS"
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Width="320"
+                                Margin="0,4"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                IsEditable="True" />
+                            <TextBlock
+                                Grid.Row="2"
+                                Grid.Column="2"
+                                Classes="xui-muted"
+                                Margin="8,4,0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbRemoteDNSTips}"
+                                TextWrapping="Wrap" />
+
+                            <TextBlock
+                                Grid.Row="3"
+                                Grid.Column="0"
+                                Classes="xui-label"
+                                Margin="0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbBootstrapDNS}" />
+                            <ComboBox
+                                x:Name="cmbBootstrapDNS"
+                                Grid.Row="3"
+                                Grid.Column="1"
+                                Width="320"
+                                Margin="0,4"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                IsEditable="True" />
+                            <TextBlock
+                                Grid.Row="3"
+                                Grid.Column="2"
+                                Classes="xui-muted"
+                                Margin="8,4,0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbBootstrapDNSTips}"
+                                TextWrapping="Wrap" />
+
+                            <TextBlock
+                                Grid.Row="5"
+                                Grid.Column="0"
+                                Classes="xui-label"
+                                Margin="0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbDirectResolveStrategy}" />
+                            <ComboBox
+                                x:Name="cmbDirectDNSStrategy"
+                                Grid.Row="5"
+                                Grid.Column="1"
+                                Width="220"
+                                Margin="0,4"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                PlaceholderText="Default" />
+                            <TextBlock
+                                Grid.Row="5"
+                                Grid.Column="2"
+                                Classes="xui-muted"
+                                Margin="8,4,0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbDirectResolveStrategyTips}"
+                                TextWrapping="Wrap" />
+
+                            <TextBlock
+                                Grid.Row="6"
+                                Grid.Column="0"
+                                Classes="xui-label"
+                                Margin="0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbRemoteResolveStrategy}" />
+                            <ComboBox
+                                x:Name="cmbRemoteDNSStrategy"
+                                Grid.Row="6"
+                                Grid.Column="1"
+                                Width="220"
+                                Margin="0,4"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                PlaceholderText="Default" />
+                            <TextBlock
+                                Grid.Row="6"
+                                Grid.Column="2"
+                                Classes="xui-muted"
+                                Margin="8,4,0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbRemoteResolveStrategyTips}"
+                                TextWrapping="Wrap" />
+
+                            <TextBlock
+                                Grid.Row="7"
+                                Grid.Column="0"
+                                Classes="xui-label"
+                                Margin="0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbProxyDialResolveStrategy}" />
+                            <ComboBox
+                                x:Name="cmbProxyDialDNSStrategy"
+                                Grid.Row="7"
+                                Grid.Column="1"
+                                Width="220"
+                                Margin="0,4"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                PlaceholderText="Default" />
+                            <TextBlock
+                                Grid.Row="7"
+                                Grid.Column="2"
+                                Classes="xui-muted"
+                                Margin="8,4,0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbProxyDialResolveStrategyTip}"
+                                TextWrapping="Wrap" />
+
+                            <TextBlock
+                                Grid.Row="8"
+                                Grid.Column="0"
+                                Classes="xui-label"
+                                Margin="0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbParallelQuery}" />
+                            <ToggleSwitch
+                                x:Name="togParallelQuery"
+                                Grid.Row="8"
+                                Grid.Column="1"
+                                Margin="0,2"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center" />
+
+                            <TextBlock
+                                Grid.Row="9"
+                                Grid.Column="0"
+                                Classes="xui-label"
+                                Margin="0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbServeStale}" />
+                            <ToggleSwitch
+                                x:Name="togServeStale"
+                                Grid.Row="9"
+                                Grid.Column="1"
+                                Margin="0,2"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center" />
+
+                            <TextBlock
+                                Grid.Row="10"
+                                Grid.Column="0"
+                                Classes="xui-label"
+                                Margin="0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbEnableHappyEyeballs}" />
+                            <ToggleSwitch
+                                x:Name="togEnableHappyEyeballs"
+                                Grid.Row="10"
+                                Grid.Column="1"
+                                Margin="0,2"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center" />
+                            <TextBlock
+                                Grid.Row="10"
+                                Grid.Column="2"
+                                Classes="xui-muted"
+                                Margin="8,4,0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbEnableHappyEyeballsTip}"
+                                TextWrapping="Wrap" />
+                        </Grid>
+                    </ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="{x:Static resx:ResUI.ThAdvancedDNSSettings}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <Grid
+                            x:Name="gridAdvancedDNSSettings"
+                            Margin="4,14,20,8"
+                            ColumnDefinitions="250,340,*"
+                            RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,*">
+                            <TextBlock
+                                x:Name="txtAdvancedDNSSettingsInvalid"
+                                Grid.Row="0"
+                                Grid.ColumnSpan="3"
+                                Margin="0,0,0,8"
+                                VerticalAlignment="Center"
+                                Foreground="{DynamicResource XuiErr}"
+                                Text="{x:Static resx:ResUI.TbCustomDNSEnabledPageInvalid}" />
+
+                            <TextBlock
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                Classes="xui-label"
+                                Margin="0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbSettingsUseSystemHosts}" />
+                            <ToggleSwitch
+                                x:Name="togUseSystemHosts"
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Margin="0,2"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center" />
+
+                            <TextBlock
+                                Grid.Row="2"
+                                Grid.Column="0"
+                                Classes="xui-label"
+                                Margin="0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbAddCommonDNSHosts}" />
+                            <ToggleSwitch
+                                x:Name="togAddCommonHosts"
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Margin="0,2"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center" />
+
+                            <TextBlock
+                                Grid.Row="3"
+                                Grid.Column="0"
+                                Classes="xui-label"
+                                Margin="0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbFakeIP}" />
+                            <Grid
+                                Grid.Row="3"
+                                Grid.Column="1"
+                                ColumnDefinitions="Auto,*">
+                                <ToggleSwitch
+                                    x:Name="togFakeIP"
+                                    Grid.Column="0"
+                                    Margin="0,2"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center" />
+                                <ComboBox
+                                    x:Name="cmbFakeIPRange"
+                                    Grid.Column="1"
+                                    Margin="8,4,0,4"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Center"
+                                    IsEditable="True" />
+                            </Grid>
+                            <TextBlock
+                                Grid.Row="3"
+                                Grid.Column="2"
+                                Classes="xui-muted"
+                                Margin="8,4,0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbFakeIPTips}"
+                                TextWrapping="Wrap" />
+
+                            <TextBlock
+                                Grid.Row="4"
+                                Grid.Column="0"
+                                Classes="xui-label"
+                                Margin="0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbBlockSVCBHTTPSQueries}" />
+                            <ToggleSwitch
+                                x:Name="togBlockBindingQuery"
+                                Grid.Row="4"
+                                Grid.Column="1"
+                                Margin="0,2"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center" />
+                            <TextBlock
+                                Grid.Row="4"
+                                Grid.Column="2"
+                                Classes="xui-muted"
+                                Margin="8,4,0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbBlockSVCBHTTPSQueriesTips}"
+                                TextWrapping="Wrap" />
+
+                            <TextBlock
+                                Grid.Row="5"
+                                Grid.Column="0"
+                                Classes="xui-label"
+                                Margin="0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbBlockAAAAQueries}" />
+                            <ToggleSwitch
+                                x:Name="togBlockAAAAQuery"
+                                Grid.Row="5"
+                                Grid.Column="1"
+                                Margin="0,2"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center" />
+                            <TextBlock
+                                Grid.Row="5"
+                                Grid.Column="2"
+                                Classes="xui-muted"
+                                Margin="8,4,0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbBlockAAAAQueriesTips}"
+                                TextWrapping="Wrap" />
+
+                            <TextBlock
+                                Grid.Row="6"
+                                Grid.Column="0"
+                                Classes="xui-label"
+                                Margin="0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbValidateDirectExpectedIPs}" />
+                            <ComboBox
+                                x:Name="cmbDirectExpectedIPs"
+                                Grid.Row="6"
+                                Grid.Column="1"
+                                Width="250"
+                                Margin="0,4"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                IsEditable="True" />
+                            <TextBlock
+                                Grid.Row="6"
+                                Grid.Column="2"
+                                Classes="xui-muted"
+                                Margin="8,4,0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbValidateDirectExpectedIPsDesc}"
+                                TextWrapping="Wrap" />
+
+                            <TextBlock
+                                Grid.Row="7"
+                                Grid.Column="0"
+                                Grid.ColumnSpan="3"
+                                Classes="xui-label"
+                                Margin="0,14,0,4"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbDNSHostsConfig}" />
+
+                            <TextBox
+                                x:Name="txtHosts"
+                                Grid.Row="8"
+                                Grid.Column="0"
+                                Grid.ColumnSpan="3"
+                                MinHeight="150"
+                                Margin="0,4,0,8"
+                                VerticalAlignment="Stretch"
+                                VerticalContentAlignment="Top"
+                                AcceptsReturn="True"
+                                BorderThickness="1"
+                                Classes="TextArea"
+                                PlaceholderText="{x:Static resx:ResUI.TbDNSHostsConfig}"
+                                TextWrapping="Wrap" />
+                        </Grid>
+                    </ScrollViewer>
+                </TabItem>
+
+                <TabItem Header="{x:Static resx:ResUI.TbCustomDnsRay}">
+                    <Grid Margin="4,14,4,8" RowDefinitions="Auto,Auto,*,Auto">
+                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                            <StackPanel>
+                                <TextBlock Classes="xui-title" Text="{x:Static resx:ResUI.TbCustomDnsRay}" />
+                                <TextBlock Classes="xui-muted" Margin="0,3,0,0" Text="使用下方 JSON 覆盖 v2ray 的 DNS 配置。" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                                <HyperlinkButton Margin="0,4,0,0" Padding="4,4" Click="linkDnsObjectDoc_Click">
+                                    <TextBlock Text="{x:Static resx:ResUI.TbDnsObjectDoc}" />
+                                </HyperlinkButton>
+                                <Button
+                                    x:Name="btnImportDefConfig4V2rayCompatible"
+                                    Classes="xui-soft"
+                                    Content="{x:Static resx:ResUI.TbSettingDnsImportDefConfig}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Border
+                            Grid.Row="1"
+                            Margin="0,10,0,12"
+                            Padding="12,6"
+                            Background="{DynamicResource XuiSurface2}"
+                            BorderBrush="{DynamicResource XuiLine}"
+                            BorderThickness="1"
+                            CornerRadius="9">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.TbCustomDNSEnable}" />
+                                <ToggleSwitch x:Name="togRayCustomDNSEnableCompatible" />
+                            </StackPanel>
+                        </Border>
+
+                        <Grid Grid.Row="2" ColumnDefinitions="*,10,*">
+                            <Border
+                                Grid.Column="0"
+                                Padding="12,10"
+                                Background="{DynamicResource XuiSurface2}"
+                                BorderBrush="{DynamicResource XuiLine}"
+                                BorderThickness="1"
+                                CornerRadius="9">
+                                <Grid RowDefinitions="Auto,*">
+                                    <TextBlock Classes="xui-label" Text="HTTP/SOCKS" />
+                                    <local:JsonEditor
+                                        Name="txtnormalDNSCompatible"
+                                        Grid.Row="1"
+                                        MinHeight="120"
+                                        Margin="0,8,0,0"
+                                        VerticalAlignment="Stretch" />
+                                </Grid>
+                            </Border>
+                            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" />
+                            <Border
+                                Grid.Column="2"
+                                Padding="12,10"
+                                Background="{DynamicResource XuiSurface2}"
+                                BorderBrush="{DynamicResource XuiLine}"
+                                BorderThickness="1"
+                                CornerRadius="9">
+                                <Grid RowDefinitions="Auto,*">
+                                    <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.TbSettingsTunMode}" />
+                                    <local:JsonEditor
+                                        Name="txttunDNSCompatible"
+                                        Grid.Row="1"
+                                        MinHeight="120"
+                                        Margin="0,8,0,0"
+                                        VerticalAlignment="Stretch" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+
+                        <Grid Grid.Row="3" ColumnDefinitions="*,*,*" Margin="0,12,0,0">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.TbSettingsUseSystemHosts}" />
+                                <ToggleSwitch
+                                    x:Name="togUseSystemHostsCompatible"
+                                    Margin="0,3,0,0"
+                                    HorizontalAlignment="Left" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="12,0">
+                                <TextBlock
+                                    Classes="xui-label"
+                                    Text="{x:Static resx:ResUI.TbSettingsDomainStrategy4Freedom}"
+                                    TextWrapping="Wrap" />
+                                <ComboBox
+                                    x:Name="cmbdomainStrategy4FreedomCompatible"
+                                    Width="170"
+                                    Margin="0,4,0,0"
+                                    HorizontalAlignment="Left" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock
+                                    Classes="xui-label"
+                                    Text="{x:Static resx:ResUI.TbSettingsDomainDNSAddress}"
+                                    TextWrapping="Wrap" />
+                                <ComboBox
+                                    x:Name="cmbdomainDNSAddressCompatible"
+                                    Width="190"
+                                    Margin="0,4,0,0"
+                                    HorizontalAlignment="Left"
+                                    IsEditable="True" />
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="{x:Static resx:ResUI.TbCustomDnsSingbox}">
+                    <Grid Margin="4,14,4,8" RowDefinitions="Auto,Auto,*,Auto">
+                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                            <StackPanel>
+                                <TextBlock Classes="xui-title" Text="{x:Static resx:ResUI.TbCustomDnsSingbox}" />
+                                <TextBlock Classes="xui-muted" Margin="0,3,0,0" Text="使用下方 JSON 覆盖 sing-box 的 DNS 配置。" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                                <HyperlinkButton Margin="0,4,0,0" Padding="4,4" Click="linkDnsSingboxObjectDoc_Click">
+                                    <TextBlock Text="{x:Static resx:ResUI.TbDnsSingboxObjectDoc}" />
+                                </HyperlinkButton>
+                                <Button
+                                    x:Name="btnImportDefConfig4SingboxCompatible"
+                                    Classes="xui-soft"
+                                    Content="{x:Static resx:ResUI.TbSettingDnsImportDefConfig}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Border
+                            Grid.Row="1"
+                            Margin="0,10,0,12"
+                            Padding="12,6"
+                            Background="{DynamicResource XuiSurface2}"
+                            BorderBrush="{DynamicResource XuiLine}"
+                            BorderThickness="1"
+                            CornerRadius="9">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.TbCustomDNSEnable}" />
+                                <ToggleSwitch x:Name="togSBCustomDNSEnableCompatible" />
+                            </StackPanel>
+                        </Border>
+
+                        <Grid Grid.Row="2" ColumnDefinitions="*,10,*">
+                            <Border
+                                Grid.Column="0"
+                                Padding="12,10"
+                                Background="{DynamicResource XuiSurface2}"
+                                BorderBrush="{DynamicResource XuiLine}"
+                                BorderThickness="1"
+                                CornerRadius="9">
+                                <Grid RowDefinitions="Auto,*">
+                                    <TextBlock Classes="xui-label" Text="HTTP/SOCKS" />
+                                    <local:JsonEditor
+                                        Name="txtnormalDNS2Compatible"
+                                        Grid.Row="1"
+                                        MinHeight="120"
+                                        Margin="0,8,0,0"
+                                        VerticalAlignment="Stretch" />
+                                </Grid>
+                            </Border>
+                            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" />
+                            <Border
+                                Grid.Column="2"
+                                Padding="12,10"
+                                Background="{DynamicResource XuiSurface2}"
+                                BorderBrush="{DynamicResource XuiLine}"
+                                BorderThickness="1"
+                                CornerRadius="9">
+                                <Grid RowDefinitions="Auto,*">
+                                    <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.TbSettingsTunMode}" />
+                                    <local:JsonEditor
+                                        Name="txttunDNS2Compatible"
+                                        Grid.Row="1"
+                                        MinHeight="120"
+                                        Margin="0,8,0,0"
+                                        VerticalAlignment="Stretch" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+
+                        <Grid Grid.Row="3" ColumnDefinitions="*,*" Margin="0,12,0,0">
+                            <StackPanel Grid.Column="0">
+                                <TextBlock
+                                    Classes="xui-label"
+                                    Text="{x:Static resx:ResUI.TbSettingsDomainStrategy4Out}"
+                                    TextWrapping="Wrap" />
+                                <ComboBox
+                                    x:Name="cmbdomainStrategy4OutCompatible"
+                                    Width="170"
+                                    Margin="0,4,0,0"
+                                    HorizontalAlignment="Left" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="12,0">
+                                <TextBlock
+                                    Classes="xui-label"
+                                    Text="{x:Static resx:ResUI.TbSettingsDomainDNSAddress}"
+                                    TextWrapping="Wrap" />
+                                <ComboBox
+                                    x:Name="cmbdomainDNSAddress2Compatible"
+                                    Width="190"
+                                    Margin="0,4,0,0"
+                                    HorizontalAlignment="Left"
+                                    IsEditable="True" />
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </Border>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,14,0,0">
+            <TextBlock
+                Classes="xui-muted"
+                VerticalAlignment="Center"
+                Text="请确认 DNS 配置与当前使用的核心兼容。"
+                TextWrapping="Wrap" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button
+                    x:Name="btnCancel"
+                    Classes="xui-soft"
+                    MinWidth="86"
+                    Content="{x:Static resx:ResUI.TbCancel}"
+                    IsCancel="True" />
+                <Button
+                    x:Name="btnSave"
+                    Classes="xui-primary"
+                    MinWidth="86"
+                    Content="{x:Static resx:ResUI.TbConfirm}"
+                    IsDefault="True" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,137 @@
+<UserControl
+    x:Class="v2rayN.Desktop.Views.ClashConnectionsView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    x:DataType="vms:ClashConnectionsViewModel"
+    Design.DataContext="{x:Static dd:DesignData.ClashConnections}"
+    mc:Ignorable="d">
+    <UserControl.Styles>
+        <Style Selector="Button.clash-conn-btn">
+            <Setter Property="Padding" Value="8,2" />
+            <Setter Property="MinHeight" Value="27" />
+            <Setter Property="Height" Value="27" />
+            <Setter Property="FontSize" Value="11.5" />
+        </Style>
+        <Style Selector="DataGrid.clash-connections DataGridCell TextBlock">
+            <Setter Property="TextWrapping" Value="NoWrap" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid Margin="2,2,0,0" RowDefinitions="Auto,*">
+        <Grid
+            Grid.Row="0"
+            Margin="0,0,0,5"
+            ColumnDefinitions="Auto,Auto,Auto,*,Auto"
+            VerticalAlignment="Center">
+            <TextBox
+                x:Name="txtHostFilter"
+                Grid.Column="0"
+                Width="190"
+                Height="27"
+                MinHeight="27"
+                Padding="8,3"
+                Classes="xui-input"
+                FontSize="11.5"
+                PlaceholderText="{x:Static resx:ResUI.ConnectionsHostFilterTitle}"
+                VerticalContentAlignment="Center" />
+            <Button
+                x:Name="btnConnectionCloseAll"
+                Grid.Column="1"
+                Margin="5,0,0,0"
+                Classes="xui-soft clash-conn-btn"
+                Content="{x:Static resx:ResUI.menuConnectionCloseAll}"
+                ToolTip.Tip="{x:Static resx:ResUI.menuConnectionCloseAll}" />
+            <Button
+                x:Name="btnAutofitColumnWidth"
+                Grid.Column="2"
+                Margin="5,0,0,0"
+                Classes="xui-soft clash-conn-btn"
+                Content="{x:Static resx:ResUI.menuProfileAutofitColumnWidth}"
+                ToolTip.Tip="{x:Static resx:ResUI.menuProfileAutofitColumnWidth}" />
+            <StackPanel
+                Grid.Column="4"
+                VerticalAlignment="Center"
+                Orientation="Horizontal"
+                Spacing="5">
+                <TextBlock
+                    VerticalAlignment="Center"
+                    Classes="xui-label"
+                    Text="{x:Static resx:ResUI.TbAutoRefresh}" />
+                <ToggleSwitch
+                    x:Name="togAutoRefresh"
+                    Classes="xui-switch"
+                    Theme="{DynamicResource SimpleToggleSwitch}" />
+            </StackPanel>
+        </Grid>
+
+        <Border
+            Grid.Row="1"
+            Background="{DynamicResource XuiSurface}"
+            BorderBrush="{DynamicResource XuiLine}"
+            BorderThickness="1"
+            CornerRadius="8"
+            ClipToBounds="True">
+            <DataGrid
+                x:Name="lstConnections"
+                Classes="clash-connections"
+                AutoGenerateColumns="False"
+                CanUserResizeColumns="True"
+                ColumnHeaderHeight="28"
+                FontSize="11.5"
+                HeadersVisibility="Column"
+                IsReadOnly="True"
+                ItemsSource="{Binding ConnectionItems}"
+                RowHeight="28">
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem x:Name="menuConnectionClose" Header="{x:Static resx:ResUI.menuConnectionClose}" />
+                        <MenuItem x:Name="menuConnectionCloseAll" Header="{x:Static resx:ResUI.menuConnectionCloseAll}" />
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
+                <DataGrid.Columns>
+                    <DataGridTextColumn
+                        Width="3*"
+                        MinWidth="130"
+                        Binding="{Binding Host}"
+                        Header="{x:Static resx:ResUI.TbSortingHost}"
+                        Tag="Host" />
+                    <DataGridTextColumn
+                        Width="2*"
+                        MinWidth="95"
+                        Binding="{Binding Chain}"
+                        Header="{x:Static resx:ResUI.TbSortingChain}"
+                        Tag="Chain" />
+                    <DataGridTextColumn
+                        Width="52"
+                        Binding="{Binding Network}"
+                        Header="{x:Static resx:ResUI.TbSortingNetwork}"
+                        Tag="Network" />
+                    <DataGridTextColumn
+                        Width="72"
+                        Binding="{Binding Type}"
+                        Header="{x:Static resx:ResUI.TbSortingType}"
+                        Tag="Type" />
+                    <DataGridTextColumn
+                        Width="100"
+                        Binding="{Binding ProcessPath}"
+                        Header="{x:Static resx:ResUI.TbSortingProcess}"
+                        Tag="ProcessPath" />
+                    <DataGridTextColumn
+                        Width="84"
+                        Binding="{Binding Elapsed}"
+                        Header="{x:Static resx:ResUI.TbSortingTime}"
+                        Tag="Elapsed" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

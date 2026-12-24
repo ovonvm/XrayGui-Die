@@ -1,0 +1,214 @@
+<UserControl
+    x:Class="v2rayN.Desktop.Views.BackupAndRestoreView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    x:CompileBindings="False"
+    d:DesignHeight="540"
+    d:DesignWidth="780"
+    Design.DataContext="{x:Static dd:DesignData.BackupAndRestore}"
+    mc:Ignorable="d">
+    <UserControl.Styles>
+        <Style Selector="Button.backup-wide">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="MinHeight" Value="36" />
+        </Style>
+    </UserControl.Styles>
+
+    <Border
+        Width="780"
+        Padding="24,20,24,16"
+        Background="{DynamicResource XuiBg}"
+        BorderBrush="{DynamicResource XuiLine}"
+        BorderThickness="1"
+        CornerRadius="14">
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="14">
+            <StackPanel Grid.Row="0" Spacing="4">
+                <TextBlock
+                    FontSize="21"
+                    FontWeight="SemiBold"
+                    Foreground="{DynamicResource XuiText}"
+                    Text="{x:Static resx:ResUI.menuBackupAndRestore}" />
+                <TextBlock
+                    Classes="xui-muted"
+                    Text="将配置与数据导出为 ZIP 备份，或在需要时从备份恢复。" />
+            </StackPanel>
+
+            <Grid
+                Grid.Row="1"
+                ColumnDefinitions="*,*"
+                ColumnSpacing="12">
+                <Border
+                    Grid.Column="0"
+                    MinHeight="238"
+                    Padding="18,16"
+                    Classes="xui-card">
+                    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="10">
+                        <StackPanel Grid.Row="0" Spacing="6">
+                            <Border
+                                HorizontalAlignment="Left"
+                                Classes="xui-pill accent">
+                                <TextBlock
+                                    FontSize="10.5"
+                                    Foreground="{DynamicResource XuiAccentText}"
+                                    Text="ZIP" />
+                            </Border>
+                            <TextBlock
+                                Classes="xui-title"
+                                Text="本地备份与还原" />
+                        </StackPanel>
+                        <TextBlock
+                            Grid.Row="1"
+                            Foreground="{DynamicResource XuiText2}"
+                            Text="将配置、订阅与本地数据导出为 ZIP，或从此前保存的 ZIP 恢复。"
+                            TextWrapping="Wrap" />
+                        <StackPanel Grid.Row="3" Spacing="8">
+                            <Button
+                                x:Name="menuLocalBackup"
+                                Classes="xui-primary backup-wide"
+                                Content="{x:Static resx:ResUI.menuLocalBackup}"
+                                ToolTip.Tip="选择一个位置保存 ZIP 备份文件。" />
+                            <Button
+                                x:Name="menuLocalRestore"
+                                Classes="xui-soft backup-wide"
+                                Content="{x:Static resx:ResUI.menuLocalRestore}"
+                                ToolTip.Tip="从本地 ZIP 备份恢复配置。" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border
+                    Grid.Column="1"
+                    MinHeight="238"
+                    Padding="18,16"
+                    Classes="xui-card">
+                    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="10">
+                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <StackPanel Spacing="6">
+                                <Border
+                                    HorizontalAlignment="Left"
+                                    Classes="xui-pill accent">
+                                    <TextBlock
+                                        FontSize="10.5"
+                                        Foreground="{DynamicResource XuiAccentText}"
+                                        Text="WebDAV" />
+                                </Border>
+                                <TextBlock
+                                    Classes="xui-title"
+                                    Text="远程备份与还原" />
+                            </StackPanel>
+                            <Button
+                                Grid.Column="1"
+                                VerticalAlignment="Top"
+                                Classes="xui-soft"
+                                Content="连接设置">
+                                <Button.Flyout>
+                                    <Flyout Placement="BottomEdgeAlignedRight">
+                                        <StackPanel Width="380" Spacing="10">
+                                            <StackPanel Spacing="2">
+                                                <TextBlock Classes="xui-title" Text="WebDAV 连接设置" />
+                                                <TextBlock
+                                                    Classes="xui-muted"
+                                                    Text="填写服务器与账户信息，检查连接正常后再执行备份或恢复。"
+                                                    TextWrapping="Wrap" />
+                                            </StackPanel>
+                                            <StackPanel Spacing="8">
+                                                <StackPanel Spacing="3">
+                                                    <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvWebDavUrl}" />
+                                                    <TextBox
+                                                        x:Name="txtWebDavUrl"
+                                                        Classes="xui-input"
+                                                        TextWrapping="Wrap" />
+                                                </StackPanel>
+                                                <StackPanel Spacing="3">
+                                                    <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvWebDavUserName}" />
+                                                    <TextBox
+                                                        x:Name="txtWebDavUserName"
+                                                        Classes="xui-input" />
+                                                </StackPanel>
+                                                <StackPanel Spacing="3">
+                                                    <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvWebDavPassword}" />
+                                                    <TextBox
+                                                        x:Name="txtWebDavPassword"
+                                                        Classes="xui-input" />
+                                                </StackPanel>
+                                                <StackPanel Spacing="3">
+                                                    <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvWebDavDirName}" />
+                                                    <TextBox
+                                                        x:Name="txtWebDavDirName"
+                                                        Classes="xui-input" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                            <Button
+                                                x:Name="menuWebDavCheck"
+                                                HorizontalAlignment="Right"
+                                                Classes="xui-primary"
+                                                Content="{x:Static resx:ResUI.LvWebDavCheck}" />
+                                        </StackPanel>
+                                    </Flyout>
+                                </Button.Flyout>
+                            </Button>
+                        </Grid>
+                        <TextBlock
+                            Grid.Row="1"
+                            Foreground="{DynamicResource XuiText2}"
+                            Text="通过 WebDAV 上传备份或下载已有备份。首次使用请先设置连接。"
+                            TextWrapping="Wrap" />
+                        <StackPanel Grid.Row="3" Spacing="8">
+                            <Button
+                                x:Name="menuRemoteBackup"
+                                Classes="xui-primary backup-wide"
+                                Content="{x:Static resx:ResUI.menuRemoteBackup}"
+                                ToolTip.Tip="通过 WebDAV 上传一份新的备份。" />
+                            <Button
+                                x:Name="menuRemoteRestore"
+                                Classes="xui-soft backup-wide"
+                                Content="{x:Static resx:ResUI.menuRemoteRestore}"
+                                ToolTip.Tip="从 WebDAV 下载备份并恢复。" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <Border
+                Grid.Row="2"
+                Padding="12,9"
+                Background="{DynamicResource XuiSurface2}"
+                BorderBrush="{DynamicResource XuiLineSoft}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        Classes="xui-label"
+                        Text="状态" />
+                    <TextBlock
+                        x:Name="txtMsg"
+                        Grid.Column="1"
+                        VerticalAlignment="Center"
+                        FontSize="12"
+                        Foreground="{DynamicResource XuiText2}"
+                        TextWrapping="Wrap" />
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="3" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <TextBlock
+                    VerticalAlignment="Center"
+                    Classes="xui-muted"
+                    Text="恢复会先自动备份当前配置，然后重启应用。"
+                    TextWrapping="Wrap" />
+                <Button
+                    x:Name="btnClose"
+                    Grid.Column="1"
+                    Classes="xui-soft"
+                    Content="关闭"
+                    Click="BtnClose_Click" />
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

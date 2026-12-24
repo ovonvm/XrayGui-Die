@@ -1,0 +1,213 @@
+<Window Classes="xui xui-dialog"
+    x:Class="v2rayN.Desktop.Views.AddServer2Window"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    Title="{x:Static resx:ResUI.menuAddCustomServer}"
+    Width="760"
+    Height="620"
+    MinWidth="700"
+    MinHeight="560"
+    x:DataType="vms:AddServer2ViewModel"
+    Design.DataContext="{x:Static dd:DesignData.AddServer2}"
+    ShowInTaskbar="False"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Grid Margin="24" RowDefinitions="Auto,*,Auto">
+        <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,14">
+            <TextBlock
+                x:Name="TbDialogTitle"
+                Classes="xui-title"
+                FontSize="20"
+                Text="{x:Static resx:ResUI.menuAddCustomServer}" />
+            <TextBlock
+                x:Name="TbDialogDescription"
+                Classes="xui-muted"
+                Text="使用本地 Xray/sing-box 配置文件创建自定义线路。"
+                TextWrapping="Wrap" />
+        </StackPanel>
+
+        <ScrollViewer
+            Grid.Row="1"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="14">
+                <Border Classes="xui-card" Padding="18,14">
+                    <StackPanel Spacing="12">
+                        <TextBlock
+                            Classes="xui-title"
+                            FontSize="14"
+                            Text="配置文件" />
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="20">
+                            <StackPanel Grid.Column="0" Spacing="6">
+                                <TextBlock
+                                    Classes="xui-label"
+                                    Text="{x:Static resx:ResUI.LvRemarks}" />
+                                <TextBox
+                                    x:Name="txtRemarks"
+                                    HorizontalAlignment="Stretch" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Spacing="6">
+                                <TextBlock
+                                    Classes="xui-label"
+                                    Text="{x:Static resx:ResUI.TbCoreType}" />
+                                <ComboBox
+                                    x:Name="cmbCoreType"
+                                    HorizontalAlignment="Stretch"
+                                    MaxDropDownHeight="1000" />
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel Spacing="6">
+                            <TextBlock
+                                Classes="xui-label"
+                                Text="{x:Static resx:ResUI.TbAddress}" />
+                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                                <TextBox
+                                    x:Name="txtAddress"
+                                    Grid.Column="0"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Center"
+                                    Background="{DynamicResource XuiSurface2}"
+                                    Foreground="{DynamicResource XuiText2}"
+                                    IsReadOnly="True"
+                                    TextWrapping="NoWrap" />
+                                <Button
+                                    x:Name="btnBrowse"
+                                    Grid.Column="1"
+                                    Classes="xui-soft"
+                                    MinWidth="72"
+                                    Content="{x:Static resx:ResUI.TbBrowse}" />
+                                <Button
+                                    x:Name="btnEdit"
+                                    Grid.Column="2"
+                                    Classes="xui-soft"
+                                    MinWidth="72"
+                                    Content="{x:Static resx:ResUI.TbEdit}" />
+                            </Grid>
+                            <TextBlock
+                                Classes="xui-muted"
+                                FontSize="11.5"
+                                Text="选择本地配置文件后，可在此处立即打开编辑。"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Classes="xui-card" Padding="18,14">
+                    <StackPanel Spacing="12">
+                        <TextBlock
+                            Classes="xui-title"
+                            FontSize="14"
+                            Text="运行选项" />
+
+                        <Grid x:Name="gridCustomServer">
+                            <StackPanel Spacing="14">
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="20">
+                                    <StackPanel Grid.Column="0" Spacing="6">
+                                        <TextBlock
+                                            Classes="xui-label"
+                                            Text="{x:Static resx:ResUI.TbDisplayLog}" />
+                                        <StackPanel Orientation="Horizontal" Spacing="10">
+                                            <ToggleSwitch
+                                                x:Name="togDisplayLog"
+                                                HorizontalAlignment="Left"
+                                                VerticalAlignment="Center" />
+                                            <TextBlock
+                                                Classes="xui-muted"
+                                                VerticalAlignment="Center"
+                                                Text="{x:Static resx:ResUI.TipDisplayLog}"
+                                                TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1" Spacing="6">
+                                        <TextBlock
+                                            Classes="xui-label"
+                                            Text="{x:Static resx:ResUI.TbPreSocksPort}" />
+                                        <TextBox
+                                            x:Name="txtPreSocksPort"
+                                            Width="180"
+                                            HorizontalAlignment="Left" />
+                                        <TextBlock
+                                            Classes="xui-muted"
+                                            FontSize="11.5"
+                                            Text="{x:Static resx:ResUI.TipPreSocksPort}"
+                                            TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <Border
+                                    Background="{DynamicResource XuiSurface2}"
+                                    BorderBrush="{DynamicResource XuiLine}"
+                                    BorderThickness="1"
+                                    CornerRadius="8"
+                                    Padding="12,9">
+                                    <TextBlock
+                                        Classes="xui-muted"
+                                        FontSize="11.5"
+                                        Text="{x:Static resx:ResUI.CustomServerTips}"
+                                        TextWrapping="Wrap" />
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid x:Name="gridCustomOutbound" IsVisible="False">
+                            <StackPanel Spacing="12">
+                                <StackPanel Spacing="6">
+                                    <TextBlock
+                                        Classes="xui-label"
+                                        Text="Sing-Box Endpoint" />
+                                    <ToggleSwitch
+                                        x:Name="togSingBoxEndpoint"
+                                        HorizontalAlignment="Left" />
+                                </StackPanel>
+
+                                <Border
+                                    Background="{DynamicResource XuiSurface2}"
+                                    BorderBrush="{DynamicResource XuiLine}"
+                                    BorderThickness="1"
+                                    CornerRadius="8"
+                                    Padding="12,9">
+                                    <TextBlock
+                                        Classes="xui-muted"
+                                        FontSize="11.5"
+                                        Text="{x:Static resx:ResUI.TbCustomOutboundTip}"
+                                        TextWrapping="Wrap" />
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,14,0,0">
+            <TextBlock
+                Classes="xui-muted"
+                VerticalAlignment="Center"
+                Text="保存前请确认所选 Core 能正确读取该配置文件。"
+                TextWrapping="Wrap" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button
+                    x:Name="btnCancel"
+                    Classes="xui-soft"
+                    MinWidth="88"
+                    Content="{x:Static resx:ResUI.TbCancel}"
+                    IsCancel="True" />
+                <Button
+                    x:Name="btnSave"
+                    Classes="xui-primary"
+                    MinWidth="88"
+                    Content="{x:Static resx:ResUI.TbConfirm}"
+                    IsDefault="True" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,108 @@
+<Window Classes="xui xui-dialog"
+    x:Class="v2rayN.Desktop.Views.SubSettingWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:dialogHost="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    Title="{x:Static resx:ResUI.menuSubSetting}"
+    Width="980"
+    Height="640"
+    MinWidth="860"
+    MinHeight="500"
+    x:DataType="vms:SubSettingViewModel"
+    Design.DataContext="{x:Static dd:DesignData.SubSetting}"
+    ShowInTaskbar="False"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <dialogHost:DialogHost
+        CloseOnClickAway="True"
+        DisableOpeningAnimation="True"
+        Identifier="dialogHostSub">
+        <Grid Margin="24" RowDefinitions="Auto,*,Auto">
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,18">
+                <StackPanel Spacing="4" VerticalAlignment="Center">
+                    <TextBlock Classes="xui-title" FontSize="20" Text="{x:Static resx:ResUI.menuSubSetting}" />
+                    <TextBlock Classes="xui-muted" Text="每个订阅会自动成为线路页里的一个分组标签。" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <Button x:Name="menuSubAdd" Classes="xui-primary">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <TextBlock Text="+" FontSize="15" />
+                            <TextBlock Text="{x:Static resx:ResUI.menuSubAdd}" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="menuSubEdit" Classes="xui-soft" Content="{x:Static resx:ResUI.menuSubEdit}" />
+                    <Button x:Name="menuSubShare" Classes="xui-soft" Content="{x:Static resx:ResUI.menuSubShare}" />
+                    <Button x:Name="menuSubDelete" Classes="xui-soft" Content="{x:Static resx:ResUI.menuSubDelete}" />
+                </StackPanel>
+            </Grid>
+
+            <Border Grid.Row="1" Classes="xui-card" ClipToBounds="True">
+                <DataGrid
+                    x:Name="lstSubscription"
+                    AutoGenerateColumns="False"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    CanUserResizeColumns="True"
+                    GridLinesVisibility="Horizontal"
+                    HeadersVisibility="Column"
+                    IsReadOnly="True"
+                    ItemsSource="{Binding SubItems}"
+                    SelectionMode="Extended">
+                    <DataGrid.KeyBindings>
+                        <KeyBinding Command="{Binding SubDeleteCmd}" Gesture="Delete" />
+                    </DataGrid.KeyBindings>
+                    <DataGrid.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem x:Name="menuSubAdd2" Header="{x:Static resx:ResUI.menuSubAdd}" />
+                            <MenuItem x:Name="menuSubDelete2" Header="{x:Static resx:ResUI.menuSubDelete}" />
+                            <MenuItem x:Name="menuSubEdit2" Header="{x:Static resx:ResUI.menuSubEdit}" />
+                            <MenuItem x:Name="menuSubShare2" Header="{x:Static resx:ResUI.menuSubShare}" />
+                        </ContextMenu>
+                    </DataGrid.ContextMenu>
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="{x:Static resx:ResUI.LvRemarks}" Width="*" MinWidth="150">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Remarks}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn
+                            Width="2*"
+                            Binding="{Binding Url}"
+                            Header="{x:Static resx:ResUI.LvUrl}" />
+                        <DataGridCheckBoxColumn
+                            Width="95"
+                            Binding="{Binding Enabled}"
+                            Header="{x:Static resx:ResUI.LvEnabled}" />
+                        <DataGridTextColumn
+                            Width="150"
+                            Binding="{Binding AutoUpdateInterval}"
+                            Header="{x:Static resx:ResUI.LvAutoUpdateInterval}" />
+                        <DataGridTextColumn
+                            Width="150"
+                            Binding="{Binding UserAgent}"
+                            Header="{x:Static resx:ResUI.LvUserAgent}" />
+                        <DataGridTextColumn
+                            Width="70"
+                            Binding="{Binding Sort}"
+                            Header="{x:Static resx:ResUI.LvSort}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+
+            <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,14,0,0">
+                <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <TextBlock Classes="xui-muted" Text="{Binding SubItems.Count, StringFormat='共 {0} 条订阅'}" />
+                    <TextBlock Classes="xui-muted" Text="·  双击一行，或右键选择“编辑”。" />
+                </StackPanel>
+                <Button x:Name="menuClose" Grid.Column="1" Classes="xui-soft" Content="{x:Static resx:ResUI.menuClose}" />
+            </Grid>
+        </Grid>
+    </dialogHost:DialogHost>
+</Window>

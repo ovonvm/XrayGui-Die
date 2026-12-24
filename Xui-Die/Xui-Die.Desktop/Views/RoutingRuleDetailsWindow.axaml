@@ -1,0 +1,257 @@
+<Window Classes="xui xui-dialog"
+    x:Class="v2rayN.Desktop.Views.RoutingRuleDetailsWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    Title="{x:Static resx:ResUI.menuRoutingRuleDetailsSetting}"
+    Width="1160"
+    Height="800"
+    MinWidth="1040"
+    MinHeight="720"
+    x:DataType="vms:RoutingRuleDetailsViewModel"
+    Design.DataContext="{x:Static dd:DesignData.RoutingRuleDetails}"
+    ShowInTaskbar="False"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Grid Margin="24" RowDefinitions="Auto,*,Auto">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,14">
+            <StackPanel Spacing="4" VerticalAlignment="Center">
+                <TextBlock Classes="xui-title" FontSize="20" Text="{x:Static resx:ResUI.menuRoutingRuleDetailsSetting}" />
+                <TextBlock Classes="xui-muted" Text="设置匹配条件，并将满足条件的流量交给 outboundTag 指定的出口。" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <TextBlock Classes="xui-muted" VerticalAlignment="Center" Text="启用此规则" />
+                <ToggleSwitch
+                    x:Name="togEnabled"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    OnContent="启用"
+                    OffContent="停用" />
+            </StackPanel>
+        </Grid>
+
+        <ScrollViewer
+            Grid.Row="1"
+            VerticalScrollBarVisibility="Auto"
+            HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="14">
+                <Border Classes="xui-card" Padding="18,14">
+                    <Grid
+                        ColumnDefinitions="*,*"
+                        ColumnSpacing="20"
+                        RowDefinitions="Auto,Auto"
+                        RowSpacing="12">
+                        <StackPanel Grid.Row="0" Grid.Column="0" Spacing="6">
+                            <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvRemarks}" />
+                            <TextBox
+                                x:Name="txtRemarks"
+                                HorizontalAlignment="Stretch" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="0" Grid.Column="1" Spacing="6">
+                            <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.TbRuleType}" />
+                            <ComboBox
+                                x:Name="cmbRuleType"
+                                HorizontalAlignment="Stretch"
+                                MaxDropDownHeight="1000" />
+                            <TextBlock
+                                Classes="xui-muted"
+                                FontSize="11.5"
+                                Text="{x:Static resx:ResUI.TbRuleTypeTips}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.Column="0" Spacing="6">
+                            <TextBlock Classes="xui-label" Text="outboundTag" />
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <ComboBox
+                                    x:Name="cmbOutboundTag"
+                                    HorizontalAlignment="Stretch"
+                                    IsEditable="True" />
+                                <Button
+                                    x:Name="btnSelectProfile"
+                                    Grid.Column="1"
+                                    Classes="xui-soft"
+                                    Content="{x:Static resx:ResUI.TbSelectProfile}" />
+                            </Grid>
+                            <TextBlock
+                                Classes="xui-muted"
+                                FontSize="11.5"
+                                Text="{x:Static resx:ResUI.TbRuleOutboundTagTip}"
+                                TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <Grid
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            ColumnDefinitions="*,*"
+                            ColumnSpacing="16">
+                            <StackPanel Grid.Column="0" Spacing="6">
+                                <TextBlock Classes="xui-label" Text="port" />
+                                <TextBox
+                                    x:Name="txtPort"
+                                    HorizontalAlignment="Stretch" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="6">
+                                <TextBlock Classes="xui-label" Text="network" />
+                                <ComboBox
+                                    x:Name="cmbNetwork"
+                                    HorizontalAlignment="Stretch"
+                                    MaxDropDownHeight="1000" />
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <Border Classes="xui-card" Padding="18,14">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                            <TextBlock Classes="xui-title" Text="匹配条件" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Classes="xui-muted"
+                                FontSize="11.5"
+                                VerticalAlignment="Center"
+                                Text="{x:Static resx:ResUI.TbRuleMatchingTips}"
+                                TextWrapping="Wrap" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="20">
+                            <StackPanel Grid.Column="0" Spacing="6">
+                                <Grid ColumnDefinitions="Auto,*">
+                                    <TextBlock Classes="xui-label" Text="protocol" />
+                                    <HyperlinkButton
+                                        Grid.Column="1"
+                                        Margin="12,0,0,0"
+                                        Padding="0"
+                                        VerticalAlignment="Center"
+                                        Click="linkRuleobjectDoc_Click">
+                                        <TextBlock Text="{x:Static resx:ResUI.TbRuleobjectDoc}" />
+                                    </HyperlinkButton>
+                                </Grid>
+                                <ListBox
+                                    x:Name="clbProtocol"
+                                    HorizontalAlignment="Left"
+                                    SelectionMode="Multiple,Toggle"
+                                    Theme="{DynamicResource CardCheckGroupListBox}" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Spacing="6">
+                                <TextBlock Classes="xui-label" Text="inboundTag" />
+                                <ListBox
+                                    x:Name="clbInboundTag"
+                                    HorizontalAlignment="Left"
+                                    SelectionMode="Multiple,Toggle"
+                                    Theme="{DynamicResource CardCheckGroupListBox}" />
+                                <TextBlock
+                                    Classes="xui-muted"
+                                    FontSize="11.5"
+                                    Text="{x:Static resx:ResUI.TbRoutingInboundTagTips}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,8,*,8,*">
+                            <Border
+                                Grid.Column="0"
+                                Background="{DynamicResource XuiSurface2}"
+                                BorderBrush="{DynamicResource XuiLine}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="12,10">
+                                <Grid RowDefinitions="Auto,*">
+                                    <TextBlock
+                                        Classes="xui-label"
+                                        Margin="0,0,0,6"
+                                        Text="{x:Static resx:ResUI.TbRoutingRuleDomain}" />
+                                    <TextBox
+                                        x:Name="txtDomain"
+                                        Grid.Row="1"
+                                        MinLines="8"
+                                        AcceptsReturn="True"
+                                        VerticalContentAlignment="Top"
+                                        TextWrapping="Wrap" />
+                                </Grid>
+                            </Border>
+                            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" />
+                            <Border
+                                Grid.Column="2"
+                                Background="{DynamicResource XuiSurface2}"
+                                BorderBrush="{DynamicResource XuiLine}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="12,10">
+                                <Grid RowDefinitions="Auto,*">
+                                    <TextBlock
+                                        Classes="xui-label"
+                                        Margin="0,0,0,6"
+                                        Text="{x:Static resx:ResUI.TbRoutingRuleIP}" />
+                                    <TextBox
+                                        x:Name="txtIP"
+                                        Grid.Row="1"
+                                        MinLines="8"
+                                        AcceptsReturn="True"
+                                        VerticalContentAlignment="Top"
+                                        TextWrapping="Wrap" />
+                                </Grid>
+                            </Border>
+                            <GridSplitter Grid.Column="3" HorizontalAlignment="Stretch" />
+                            <Border
+                                Grid.Column="4"
+                                Background="{DynamicResource XuiSurface2}"
+                                BorderBrush="{DynamicResource XuiLine}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="12,10">
+                                <Grid RowDefinitions="Auto,*">
+                                    <TextBlock
+                                        Classes="xui-label"
+                                        Margin="0,0,0,6"
+                                        Text="{x:Static resx:ResUI.TbRoutingRuleProcess}" />
+                                    <TextBox
+                                        x:Name="txtProcess"
+                                        Grid.Row="1"
+                                        MinLines="8"
+                                        AcceptsReturn="True"
+                                        VerticalContentAlignment="Top"
+                                        TextWrapping="Wrap" />
+                                </Grid>
+                            </Border>
+                        </Grid>
+
+                        <TextBlock
+                            Classes="xui-muted"
+                            FontSize="11.5"
+                            Text="{x:Static resx:ResUI.TbRoutingTips}"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,14,0,0">
+            <CheckBox
+                x:Name="chkAutoSort"
+                VerticalAlignment="Center"
+                Content="{x:Static resx:ResUI.TbAutoSort}" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button
+                    x:Name="btnCancel"
+                    Classes="xui-soft"
+                    MinWidth="88"
+                    Content="{x:Static resx:ResUI.TbCancel}"
+                    IsCancel="True" />
+                <Button
+                    x:Name="btnSave"
+                    Classes="xui-primary"
+                    MinWidth="88"
+                    Content="{x:Static resx:ResUI.TbConfirm}"
+                    IsDefault="True" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

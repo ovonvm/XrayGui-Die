@@ -1,0 +1,250 @@
+<Window Classes="xui xui-dialog"
+    x:Class="v2rayN.Desktop.Views.SubEditWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    Title="{x:Static resx:ResUI.menuSubSetting}"
+    Width="920"
+    Height="800"
+    MinWidth="860"
+    MinHeight="620"
+    Design.DataContext="{x:Static dd:DesignData.SubEdit}"
+    ShowInTaskbar="False"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Grid Margin="24,20,24,16" RowDefinitions="Auto,*,Auto">
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
+            <TextBlock Classes="xui-title" FontSize="22" Text="{x:Static resx:ResUI.menuSubSetting}" />
+            <TextBlock
+                Classes="xui-muted"
+                Margin="0,4,0,0"
+                Text="配置订阅地址、自动更新与高级代理选项。" />
+        </StackPanel>
+
+        <ScrollViewer
+            Grid.Row="1"
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollBarVisibility="Auto">
+            <Grid
+                ColumnDefinitions="*,*"
+                ColumnSpacing="12"
+                RowDefinitions="Auto,Auto"
+                RowSpacing="12"
+                Margin="0,0,0,4">
+                <StackPanel Grid.Column="0" Grid.Row="0" Spacing="12">
+                    <Border Classes="xui-card" Padding="16,12">
+                        <StackPanel Spacing="8">
+                            <TextBlock Classes="xui-title" FontSize="15" Text="订阅信息" />
+
+                            <StackPanel Spacing="4">
+                                <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvRemarks}" />
+                                <TextBox x:Name="txtRemarks" TextWrapping="Wrap" />
+                            </StackPanel>
+
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvUrl}" />
+                                    <TextBox
+                                        x:Name="txtUrl"
+                                        PlaceholderText="{x:Static resx:ResUI.SubUrlTips}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                                <Button
+                                    Grid.Column="1"
+                                    Classes="xui-soft"
+                                    Height="32"
+                                    VerticalAlignment="Bottom"
+                                    Content="更多地址"
+                                    ToolTip.Tip="{x:Static resx:ResUI.LvMoreUrl}">
+                                    <Button.Flyout>
+                                        <Flyout Placement="BottomEdgeAlignedRight">
+                                            <StackPanel Width="400" Spacing="6">
+                                                <TextBlock
+                                                    Classes="xui-label"
+                                                    Text="{x:Static resx:ResUI.LvMoreUrl}"
+                                                    TextWrapping="Wrap" />
+                                                <TextBox
+                                                    x:Name="txtMoreUrl"
+                                                    MinHeight="110"
+                                                    AcceptsReturn="True"
+                                                    MinLines="4"
+                                                    TextWrapping="Wrap"
+                                                    PlaceholderText="{x:Static resx:ResUI.SubUrlTips}" />
+                                            </StackPanel>
+                                        </Flyout>
+                                    </Button.Flyout>
+                                </Button>
+                            </Grid>
+
+                            <StackPanel Spacing="4">
+                                <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvMemo}" />
+                                <TextBox x:Name="txtMemo" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="xui-card" Padding="16,12">
+                        <StackPanel Spacing="8">
+                            <TextBlock Classes="xui-title" FontSize="15" Text="更新与过滤" />
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvEnabled}" />
+                                    <ToggleSwitch
+                                        x:Name="togEnable"
+                                        Margin="0,1,0,0"
+                                        HorizontalAlignment="Left" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Spacing="4">
+                                    <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvAutoUpdateInterval}" />
+                                    <TextBox
+                                        x:Name="txtAutoUpdateInterval"
+                                        PlaceholderText="分钟" />
+                                </StackPanel>
+                            </Grid>
+                            <StackPanel Spacing="4">
+                                <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvFilter}" />
+                                <TextBox
+                                    x:Name="txtFilter"
+                                    PlaceholderText="支持正则，留空表示不过滤" />
+                            </StackPanel>
+                            <StackPanel Spacing="4">
+                                <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvConvertTarget}" />
+                                <ComboBox
+                                    x:Name="cmbConvertTarget"
+                                    HorizontalAlignment="Stretch"
+                                    ToolTip.Tip="{x:Static resx:ResUI.LvConvertTargetTip}" />
+                                <TextBlock
+                                    Classes="xui-muted"
+                                    Text="{x:Static resx:ResUI.LvConvertTargetTip}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Grid.Row="0" Spacing="12">
+                    <Border Classes="xui-card" Padding="16,12">
+                        <StackPanel Spacing="8">
+                            <TextBlock Classes="xui-title" FontSize="15" Text="请求与排序" />
+
+                            <StackPanel Spacing="4">
+                                <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvUserAgent}" />
+                                <TextBox x:Name="txtUserAgent" PlaceholderText="默认 User-Agent，可留空" />
+                            </StackPanel>
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvSort}" />
+                                    <TextBox x:Name="txtSort" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Spacing="4">
+                                    <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvCustomCoreType}" />
+                                    <ComboBox x:Name="cmbCustomCoreType" HorizontalAlignment="Stretch" />
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel Spacing="4">
+                                <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvRequestHeaders}" />
+                                <TextBox
+                                    x:Name="txtRequestHeaders"
+                                    AcceptsReturn="True"
+                                    MinLines="4"
+                                    MaxLines="8"
+                                    TextWrapping="Wrap"
+                                    VerticalContentAlignment="Top"
+                                    ScrollViewer.VerticalScrollBarVisibility="Auto" />
+                                <TextBlock
+                                    Classes="xui-muted"
+                                    Text="{x:Static resx:ResUI.SubRequestHeadersTips}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="xui-card" Padding="16,12">
+                        <StackPanel Spacing="8">
+                            <TextBlock Classes="xui-title" FontSize="15" Text="高级代理" />
+
+                            <StackPanel Spacing="4">
+                                <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvPrevProfile}" />
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <TextBox
+                                        x:Name="txtPrevProfile"
+                                        PlaceholderText="{x:Static resx:ResUI.LvPrevProfileTip}"
+                                        ToolTip.Tip="{x:Static resx:ResUI.LvPrevProfileTip}" />
+                                    <Button
+                                        x:Name="btnSelectPrevProfile"
+                                        Grid.Column="1"
+                                        Classes="xui-soft"
+                                        Height="32"
+                                        VerticalAlignment="Center"
+                                        Content="{x:Static resx:ResUI.TbSelectProfile}" />
+                                </Grid>
+                                <TextBlock
+                                    Classes="xui-muted"
+                                    Text="{x:Static resx:ResUI.LvPrevProfileTip}" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="4">
+                                <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvNextProfile}" />
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <TextBox
+                                        x:Name="txtNextProfile"
+                                        PlaceholderText="{x:Static resx:ResUI.LvPrevProfileTip}"
+                                        ToolTip.Tip="{x:Static resx:ResUI.LvPrevProfileTip}" />
+                                    <Button
+                                        x:Name="btnSelectNextProfile"
+                                        Grid.Column="1"
+                                        Classes="xui-soft"
+                                        Height="32"
+                                        VerticalAlignment="Center"
+                                        Content="{x:Static resx:ResUI.TbSelectProfile}" />
+                                </Grid>
+                                <TextBlock
+                                    Classes="xui-muted"
+                                    Text="{x:Static resx:ResUI.LvPrevProfileTip}" />
+                            </StackPanel>
+
+                            <StackPanel Spacing="4">
+                                <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.TbPreSocksPort4Sub}" />
+                                <TextBox
+                                    x:Name="txtPreSocksPort"
+                                    PlaceholderText="{x:Static resx:ResUI.TipPreSocksPort}"
+                                    ToolTip.Tip="{x:Static resx:ResUI.TipPreSocksPort}" />
+                                <TextBlock
+                                    Classes="xui-muted"
+                                    Text="{x:Static resx:ResUI.TipPreSocksPort}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,14,0,0">
+            <TextBlock
+                Classes="xui-muted"
+                VerticalAlignment="Center"
+                Text="保存前请确认订阅地址格式正确。"
+                TextWrapping="Wrap" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button
+                    x:Name="btnCancel"
+                    Classes="xui-soft"
+                    MinWidth="86"
+                    Content="{x:Static resx:ResUI.TbCancel}"
+                    IsCancel="True" />
+                <Button
+                    x:Name="btnSave"
+                    Classes="xui-primary"
+                    MinWidth="86"
+                    Content="{x:Static resx:ResUI.TbConfirm}"
+                    IsDefault="True" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

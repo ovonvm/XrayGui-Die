@@ -1,0 +1,56 @@
+<UserControl
+    x:Class="v2rayN.Desktop.Views.QrcodeView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sys="clr-namespace:System;assembly=netstandard"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <sys:Double x:Key="QrcodeWidth">400</sys:Double>
+    </UserControl.Resources>
+
+    <StackPanel
+        Width="424"
+        Margin="24"
+        Spacing="14">
+        <StackPanel Spacing="4">
+            <TextBlock
+                Classes="xui-title"
+                FontSize="18"
+                Text="扫码分享" />
+            <TextBlock
+                Classes="xui-muted"
+                Text="使用手机扫描二维码，或复制下方内容。" />
+        </StackPanel>
+
+        <Border
+            HorizontalAlignment="Center"
+            Padding="12"
+            Background="White"
+            CornerRadius="12">
+            <Image
+                Name="imgQrcode"
+                Width="{StaticResource QrcodeWidth}"
+                Height="{StaticResource QrcodeWidth}" />
+        </Border>
+
+        <TextBox
+            x:Name="txtContent"
+            MaxHeight="100"
+            Padding="10,8"
+            Background="{DynamicResource XuiSurface2}"
+            FontFamily="Cascadia Mono,Consolas,Monospace"
+            FontSize="12"
+            Foreground="{DynamicResource XuiText2}"
+            IsReadOnly="True"
+            TextWrapping="Wrap" />
+
+        <TextBlock
+            Classes="xui-muted"
+            FontSize="11.5"
+            Text="点击文本框可全选并复制内容。"
+            TextWrapping="Wrap" />
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="XuiBg" Color="#f1f4f8" />
+            <SolidColorBrush x:Key="XuiSurface" Color="#ffffff" />
+            <SolidColorBrush x:Key="XuiSurface2" Color="#f6f8fb" />
+            <SolidColorBrush x:Key="XuiSurface3" Color="#eaf0f6" />
+            <SolidColorBrush x:Key="XuiSurfaceHover" Color="#f0f5fa" />
+            <SolidColorBrush x:Key="XuiHeaderBg" Color="#f6f8fb" />
+            <SolidColorBrush x:Key="XuiLogBg" Color="#f6f8fb" />
+            <SolidColorBrush x:Key="XuiLine" Color="#e2e8f0" />
+            <SolidColorBrush x:Key="XuiLineSoft" Color="#edf1f6" />
+            <SolidColorBrush x:Key="XuiLine2" Color="#d3dce8" />
+            <SolidColorBrush x:Key="XuiText" Color="#172538" />
+            <SolidColorBrush x:Key="XuiText2" Color="#43556c" />
+            <SolidColorBrush x:Key="XuiMuted" Color="#6d7f94" />
+            <SolidColorBrush x:Key="XuiFaint" Color="#95a4b6" />
+            <SolidColorBrush x:Key="XuiRowHover" Color="#f5f8fc" />
+            <SolidColorBrush x:Key="XuiOk" Color="#0b8a66" />
+            <SolidColorBrush x:Key="XuiOkSoft" Color="#e3f5ee" />
+            <SolidColorBrush x:Key="XuiWarn" Color="#b8730a" />
+            <SolidColorBrush x:Key="XuiWarnSoft" Color="#fff2d8" />
+            <SolidColorBrush x:Key="XuiErr" Color="#c94b4b" />
+            <SolidColorBrush x:Key="XuiErrSoft" Color="#fbebeb" />
+            <SolidColorBrush x:Key="XuiOverlay" Color="#480d192a" />
+            <SolidColorBrush x:Key="XuiToastBg" Color="#172538" />
+            <SolidColorBrush x:Key="XuiToastFg" Color="#f8fbff" />
+            <SolidColorBrush x:Key="XuiShadow" Color="#2b192b44" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="XuiBg" Color="#0d141d" />
+            <SolidColorBrush x:Key="XuiSurface" Color="#131c28" />
+            <SolidColorBrush x:Key="XuiSurface2" Color="#182330" />
+            <SolidColorBrush x:Key="XuiSurface3" Color="#213043" />
+            <SolidColorBrush x:Key="XuiSurfaceHover" Color="#1b2838" />
+            <SolidColorBrush x:Key="XuiHeaderBg" Color="#111b27" />
+            <SolidColorBrush x:Key="XuiLogBg" Color="#0f1722" />
+            <SolidColorBrush x:Key="XuiLine" Color="#243245" />
+            <SolidColorBrush x:Key="XuiLineSoft" Color="#1c2a3a" />
+            <SolidColorBrush x:Key="XuiLine2" Color="#33455c" />
+            <SolidColorBrush x:Key="XuiText" Color="#e8eff8" />
+            <SolidColorBrush x:Key="XuiText2" Color="#bdccdd" />
+            <SolidColorBrush x:Key="XuiMuted" Color="#8a9bb0" />
+            <SolidColorBrush x:Key="XuiFaint" Color="#62758d" />
+            <SolidColorBrush x:Key="XuiRowHover" Color="#172435" />
+            <SolidColorBrush x:Key="XuiOk" Color="#5bd2a5" />
+            <SolidColorBrush x:Key="XuiOkSoft" Color="#2631b586" />
+            <SolidColorBrush x:Key="XuiWarn" Color="#ecb15f" />
+            <SolidColorBrush x:Key="XuiWarnSoft" Color="#29c8882d" />
+            <SolidColorBrush x:Key="XuiErr" Color="#f38b8b" />
+            <SolidColorBrush x:Key="XuiErrSoft" Color="#26dc5050" />
+            <SolidColorBrush x:Key="XuiOverlay" Color="#9402060c" />
+            <SolidColorBrush x:Key="XuiToastBg" Color="#e8eff8" />
+            <SolidColorBrush x:Key="XuiToastFg" Color="#0e1722" />
+            <SolidColorBrush x:Key="XuiShadow" Color="#66000000" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <!-- Accent brush instances are shared across themes. XuiPalette updates their colours at runtime. -->
+    <SolidColorBrush x:Key="XuiAccentBrush" Color="#157a52" />
+    <SolidColorBrush x:Key="XuiAccentHoverBrush" Color="#116643" />
+    <SolidColorBrush x:Key="XuiAccentSolidBrush" Color="#157a52" />
+    <SolidColorBrush x:Key="XuiAccentSolidHoverBrush" Color="#116643" />
+    <SolidColorBrush x:Key="XuiAccentSoftBrush" Color="#e7f4ee" />
+    <SolidColorBrush x:Key="XuiAccentSoft2Brush" Color="#f3faf7" />
+    <SolidColorBrush x:Key="XuiAccentSelectedBrush" Color="#eaf5f0" />
+    <SolidColorBrush x:Key="XuiAccentRingBrush" Color="#33157a52" />
+</ResourceDictionary>

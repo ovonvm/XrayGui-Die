@@ -1,0 +1,228 @@
+<Window Classes="xui xui-dialog"
+    x:Class="v2rayN.Desktop.Views.RoutingRuleSettingWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    Title="{x:Static resx:ResUI.menuRoutingRuleSetting}"
+    Width="1120"
+    Height="740"
+    MinWidth="980"
+    MinHeight="640"
+    x:DataType="vms:RoutingRuleSettingViewModel"
+    Design.DataContext="{x:Static dd:DesignData.RoutingRuleSetting}"
+    ShowInTaskbar="False"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Grid Margin="24" RowDefinitions="Auto,Auto,*,Auto">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,14">
+            <StackPanel Spacing="4" VerticalAlignment="Center">
+                <TextBlock Classes="xui-title" FontSize="20" Text="{x:Static resx:ResUI.menuRoutingRuleSetting}" />
+                <TextBlock Classes="xui-muted" Text="管理此规则集中的规则；双击一行编辑，右键可调整顺序或导出。" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Button x:Name="menuRuleAdd" Classes="xui-primary">
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <TextBlock Text="+" FontSize="15" />
+                        <TextBlock Text="{x:Static resx:ResUI.menuRuleAdd}" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="btnImportRules" Classes="xui-soft" Content="导入规则">
+                    <Button.Flyout>
+                        <MenuFlyout Placement="BottomEdgeAlignedRight" FlyoutPresenterClasses="xui-menu">
+                            <MenuItem x:Name="menuImportRulesFromFile" Header="{x:Static resx:ResUI.menuImportRulesFromFile}" />
+                            <MenuItem x:Name="menuImportRulesFromClipboard" Header="{x:Static resx:ResUI.menuImportRulesFromClipboard}" />
+                            <MenuItem x:Name="menuImportRulesFromUrl" Header="{x:Static resx:ResUI.menuImportRulesFromUrl}" />
+                        </MenuFlyout>
+                    </Button.Flyout>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="1" Classes="xui-card" Padding="18,14" Margin="0,0,0,14">
+            <Grid
+                ColumnDefinitions="*,*"
+                ColumnSpacing="20"
+                RowDefinitions="Auto,Auto,Auto,Auto"
+                RowSpacing="12">
+                <StackPanel Grid.Row="0" Grid.Column="0" Spacing="6">
+                    <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvRemarks}" />
+                    <TextBox
+                        x:Name="txtRemarks"
+                        HorizontalAlignment="Stretch"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+                <StackPanel Grid.Row="0" Grid.Column="1" Spacing="6">
+                    <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvSort}" />
+                    <TextBox
+                        x:Name="txtSort"
+                        Width="150"
+                        HorizontalAlignment="Left" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="0" Spacing="6">
+                    <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.TbdomainStrategy}" />
+                    <ComboBox
+                        x:Name="cmbdomainStrategy"
+                        HorizontalAlignment="Stretch" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1" Spacing="6">
+                    <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.TbdomainStrategy4Singbox}" />
+                    <ComboBox
+                        x:Name="cmbdomainStrategy4Singbox"
+                        HorizontalAlignment="Stretch" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Spacing="6">
+                    <TextBlock Classes="xui-label" Text="{x:Static resx:ResUI.LvUrl}" />
+                    <TextBox
+                        x:Name="txtUrl"
+                        HorizontalAlignment="Stretch"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Spacing="6">
+                    <HyperlinkButton
+                        HorizontalAlignment="Left"
+                        Padding="0,2"
+                        Click="linkCustomRulesetPath4Singbox">
+                        <TextBlock Text="{x:Static resx:ResUI.LvCustomRulesetPath4Singbox}" />
+                    </HyperlinkButton>
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <TextBox
+                            x:Name="txtCustomRulesetPath4Singbox"
+                            TextWrapping="Wrap" />
+                        <Button
+                            x:Name="btnBrowseCustomRulesetPath4Singbox"
+                            Grid.Column="1"
+                            Classes="xui-soft"
+                            Content="{x:Static resx:ResUI.TbBrowse}" />
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Classes="xui-card" ClipToBounds="True">
+            <Grid RowDefinitions="Auto,*">
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="16,12,16,8">
+                    <TextBlock Classes="xui-title" Text="{x:Static resx:ResUI.menuRuleList}" />
+                    <TextBlock
+                        Grid.Column="1"
+                        Classes="xui-muted"
+                        VerticalAlignment="Center"
+                        Text="{Binding RulesItems.Count, StringFormat='共 {0} 条规则'}" />
+                </Grid>
+                <DataGrid
+                    Grid.Row="1"
+                    x:Name="lstRules"
+                    x:CompileBindings="False"
+                    AutoGenerateColumns="False"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    CanUserResizeColumns="True"
+                    GridLinesVisibility="Horizontal"
+                    HeadersVisibility="Column"
+                    IsReadOnly="True"
+                    SelectionMode="Extended">
+                    <DataGrid.KeyBindings>
+                        <KeyBinding Command="{Binding RuleExportSelectedCmd}" Gesture="Ctrl+C" />
+                    </DataGrid.KeyBindings>
+                    <DataGrid.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem x:Name="menuRuleAdd2" Header="{x:Static resx:ResUI.menuRuleAdd}" />
+                            <MenuItem
+                                x:Name="menuRuleRemove"
+                                Header="{x:Static resx:ResUI.menuRuleRemove}"
+                                InputGesture="Back" />
+                            <MenuItem
+                                x:Name="menuRuleSelectAll"
+                                Header="{x:Static resx:ResUI.menuSelectAll}"
+                                InputGesture="Ctrl+A" />
+                            <MenuItem x:Name="menuRuleExportSelected" Header="{x:Static resx:ResUI.menuRuleExportSelected}" />
+                            <Separator />
+                            <MenuItem
+                                x:Name="menuMoveTop"
+                                Header="{x:Static resx:ResUI.menuMoveTop}"
+                                InputGesture="T" />
+                            <MenuItem
+                                x:Name="menuMoveUp"
+                                Header="{x:Static resx:ResUI.menuMoveUp}"
+                                InputGesture="U" />
+                            <MenuItem
+                                x:Name="menuMoveDown"
+                                Header="{x:Static resx:ResUI.menuMoveDown}"
+                                InputGesture="D" />
+                            <MenuItem
+                                x:Name="menuMoveBottom"
+                                Header="{x:Static resx:ResUI.menuMoveBottom}"
+                                InputGesture="B" />
+                        </ContextMenu>
+                    </DataGrid.ContextMenu>
+                    <DataGrid.Columns>
+                        <DataGridCheckBoxColumn
+                            Width="52"
+                            Binding="{Binding Enabled}"
+                            Header="" />
+                        <DataGridTextColumn
+                            Width="150"
+                            Binding="{Binding Remarks}"
+                            Header="{x:Static resx:ResUI.LvRemarks}" />
+                        <DataGridTextColumn
+                            Width="100"
+                            Binding="{Binding RuleTypeName}"
+                            Header="{x:Static resx:ResUI.TbRuleType}" />
+                        <DataGridTextColumn
+                            Width="130"
+                            Binding="{Binding OutboundTag}"
+                            Header="outboundTag" />
+                        <DataGridTextColumn
+                            Width="90"
+                            Binding="{Binding Port}"
+                            Header="port" />
+                        <DataGridTextColumn
+                            Width="100"
+                            Binding="{Binding Protocols}"
+                            Header="protocol" />
+                        <DataGridTextColumn
+                            Width="120"
+                            Binding="{Binding InboundTags}"
+                            Header="inboundTag" />
+                        <DataGridTextColumn
+                            Width="90"
+                            Binding="{Binding Network}"
+                            Header="network" />
+                        <DataGridTextColumn
+                            Width="*"
+                            MinWidth="180"
+                            Binding="{Binding Domains}"
+                            Header="domain / ip / process" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Margin="0,14,0,0">
+            <TextBlock
+                Classes="xui-muted"
+                VerticalAlignment="Center"
+                Text="双击编辑　·　Ctrl+C 导出所选　·　T / U / D / B 调整顺序　·　Delete 移除" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button
+                    x:Name="btnCancel"
+                    Classes="xui-soft"
+                    MinWidth="88"
+                    Content="{x:Static resx:ResUI.TbCancel}"
+                    IsCancel="True" />
+                <Button
+                    x:Name="btnSave"
+                    Classes="xui-primary"
+                    MinWidth="88"
+                    Content="{x:Static resx:ResUI.TbConfirm}"
+                    IsDefault="True" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

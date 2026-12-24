@@ -1,0 +1,168 @@
+<Window Classes="xui xui-dialog"
+    x:Class="v2rayN.Desktop.Views.ProfilesSelectWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:conv="using:v2rayN.Desktop.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    Title="{x:Static resx:ResUI.TbSelectProfile}"
+    Width="980"
+    Height="600"
+    MinWidth="780"
+    MinHeight="480"
+    x:DataType="vms:ProfilesSelectViewModel"
+    Design.DataContext="{x:Static dd:DesignData.ProfilesSelect}"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+
+    <Window.Resources>
+        <conv:DelayColorConverter x:Key="DelayColorConverter" />
+    </Window.Resources>
+
+    <Grid Margin="24" RowDefinitions="Auto,Auto,*,Auto">
+        <!--  Header  -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="16" Margin="0,0,0,14">
+            <StackPanel Spacing="3" VerticalAlignment="Center">
+                <TextBlock Classes="xui-title" FontSize="20" Text="{x:Static resx:ResUI.TbSelectProfile}" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Button
+                    x:Name="btnAutofitColumnWidth"
+                    Classes="xui-soft"
+                    Content="{x:Static resx:ResUI.menuProfileAutofitColumnWidth}"
+                    ToolTip.Tip="{x:Static resx:ResUI.menuProfileAutofitColumnWidth}" />
+                <TextBox
+                    x:Name="txtServerFilter"
+                    Width="240"
+                    VerticalContentAlignment="Center"
+                    Text="{Binding ServerFilter, Mode=TwoWay}"
+                    PlaceholderText="{x:Static resx:ResUI.MsgServerTitle}"
+                    ToolTip.Tip="{x:Static resx:ResUI.MsgServerTitle}" />
+            </StackPanel>
+        </Grid>
+
+        <!--  Subscription groups  -->
+        <ScrollViewer
+            Grid.Row="1"
+            Margin="0,0,0,12"
+            HorizontalScrollBarVisibility="Auto"
+            VerticalScrollBarVisibility="Disabled">
+            <ListBox
+                x:Name="lstGroup"
+                DisplayMemberBinding="{Binding Remarks}"
+                ItemsSource="{Binding SubItems}"
+                Classes="group-tabs"
+                VerticalAlignment="Center">
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+            </ListBox>
+        </ScrollViewer>
+
+        <!--  Profiles  -->
+        <Border Grid.Row="2" Classes="xui-card" Padding="0" ClipToBounds="True">
+            <DataGrid
+                x:Name="lstProfiles"
+                AutoGenerateColumns="False"
+                CanUserReorderColumns="True"
+                CanUserResizeColumns="True"
+                HeadersVisibility="All"
+                IsReadOnly="True"
+                ItemsSource="{Binding ProfileItems}"
+                SelectionMode="Single"
+                RowHeight="36"
+                ColumnHeaderHeight="32">
+                <DataGrid.KeyBindings>
+                    <KeyBinding Command="{Binding SelectFinish}" Gesture="Enter" />
+                </DataGrid.KeyBindings>
+                <DataGrid.Columns>
+                    <DataGridTextColumn
+                        Width="98"
+                        Binding="{Binding ConfigType}"
+                        Header="{x:Static resx:ResUI.LvServiceType}"
+                        Tag="ConfigType" />
+                    <DataGridTextColumn
+                        Width="150"
+                        Binding="{Binding Remarks}"
+                        Header="{x:Static resx:ResUI.LvRemarks}"
+                        Tag="Remarks" />
+                    <DataGridTextColumn
+                        Width="*"
+                        MinWidth="150"
+                        Binding="{Binding Address}"
+                        Header="{x:Static resx:ResUI.LvAddress}"
+                        Tag="Address" />
+                    <DataGridTextColumn
+                        Width="70"
+                        Binding="{Binding Port}"
+                        Header="{x:Static resx:ResUI.LvPort}"
+                        Tag="Port" />
+                    <DataGridTextColumn
+                        Width="92"
+                        Binding="{Binding Network}"
+                        Header="{x:Static resx:ResUI.LvTransportProtocol}"
+                        Tag="Network" />
+                    <DataGridTextColumn
+                        Width="92"
+                        Binding="{Binding StreamSecurity}"
+                        Header="{x:Static resx:ResUI.LvTLS}"
+                        Tag="StreamSecurity" />
+                    <DataGridTextColumn
+                        Width="106"
+                        Binding="{Binding SubRemarks}"
+                        Header="{x:Static resx:ResUI.LvSubscription}"
+                        Tag="SubRemarks" />
+                    <DataGridTemplateColumn Width="78" SortMemberPath="Delay" Tag="Delay">
+                        <DataGridTemplateColumn.Header>
+                            <TextBlock Text="{x:Static resx:ResUI.LvTestDelay}" />
+                        </DataGridTemplateColumn.Header>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                    Margin="{StaticResource MarginLr8}"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Foreground="{Binding Delay, Converter={StaticResource DelayColorConverter}}"
+                                    Text="{Binding Path=DelayVal, Mode=OneWay}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn
+                        Width="86"
+                        Binding="{Binding SpeedVal}"
+                        Header="{x:Static resx:ResUI.LvTestSpeed}"
+                        Tag="Speed" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!--  Footer  -->
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Margin="0,16,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <TextBlock Classes="xui-muted" Text="共" />
+                <TextBlock Classes="xui-muted" Text="{Binding ProfileItems.Count}" />
+                <TextBlock Classes="xui-muted" Text="条 · Enter 确认 · 双击线路也可确认" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button
+                    x:Name="btnCancel"
+                    Classes="xui-soft"
+                    MinWidth="88"
+                    Content="{x:Static resx:ResUI.TbCancel}"
+                    IsCancel="True" />
+                <Button
+                    x:Name="btnSave"
+                    Classes="xui-primary"
+                    MinWidth="88"
+                    Content="{x:Static resx:ResUI.TbConfirm}"
+                    IsDefault="True" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,220 @@
+<UserControl
+    x:Class="v2rayN.Desktop.Views.ThemeSettingView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:v2rayN.Desktop.ViewModels"
+    x:DataType="vms:ThemeSettingViewModel"
+    Design.DataContext="{x:Static dd:DesignData.ThemeSetting}"
+    mc:Ignorable="d">
+    <UserControl.Styles>
+        <Style Selector="Button.xui-nav">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="12,7" />
+            <Setter Property="CornerRadius" Value="7" />
+            <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="MinHeight" Value="32" />
+        </Style>
+        <Style Selector="Button.xui-nav:pointerover">
+            <Setter Property="Background" Value="{DynamicResource XuiSurface3}" />
+        </Style>
+        <Style Selector="Button.theme-option">
+            <Setter Property="Background" Value="{DynamicResource XuiSurface2}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource XuiLine}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="10" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Button.theme-option.selected">
+            <Setter Property="Background" Value="{DynamicResource XuiAccentSoft2Brush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource XuiAccentBrush}" />
+            <Setter Property="BorderThickness" Value="1.5" />
+        </Style>
+        <Style Selector="Button.theme-option:pointerover">
+            <Setter Property="BorderBrush" Value="{DynamicResource XuiLine2}" />
+        </Style>
+        <Style Selector="Button.accent-option">
+            <Setter Property="Width" Value="42" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.accent-option.selected">
+            <Setter Property="BorderBrush" Value="{DynamicResource XuiAccentBrush}" />
+            <Setter Property="Background" Value="{DynamicResource XuiSurface2}" />
+        </Style>
+        <Style Selector="Border.accent-dot">
+            <Setter Property="Width" Value="22" />
+            <Setter Property="Height" Value="22" />
+            <Setter Property="CornerRadius" Value="6" />
+        </Style>
+        <Style Selector="Border.option-check">
+            <Setter Property="Width" Value="19" />
+            <Setter Property="Height" Value="19" />
+            <Setter Property="CornerRadius" Value="9.5" />
+            <Setter Property="Background" Value="{DynamicResource XuiAccentBrush}" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+        </Style>
+        <Style Selector="Border.option-check TextBlock">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="TextBlock.popover-title">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+        </Style>
+        <Style Selector="TextBlock.label">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource XuiMuted}" />
+        </Style>
+        <Style Selector="TextBlock.note">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Foreground" Value="{DynamicResource XuiMuted}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="ComboBox.popover-combo">
+            <Setter Property="MinHeight" Value="30" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Padding" Value="8,3" />
+        </Style>
+    </UserControl.Styles>
+
+    <Button
+        x:Name="btnTheme"
+        Classes="xui-nav"
+        AutomationProperties.Name="{x:Static resx:ResUI.TbSettingsTheme}">
+        <Button.Content>
+            <StackPanel Orientation="Horizontal" Spacing="7">
+                <TextBlock VerticalAlignment="Center" Text="{x:Static resx:ResUI.TbSettingsTheme}" />
+                <TextBlock
+                    VerticalAlignment="Center"
+                    FontSize="13"
+                    Foreground="{DynamicResource XuiMuted}"
+                    Text="◐" />
+            </StackPanel>
+        </Button.Content>
+        <Button.Flyout>
+            <Flyout FlyoutPresenterClasses="xui-flyout" Placement="BottomEdgeAlignedRight">
+                <Border
+                    Width="360"
+                    Padding="18,16,18,14"
+                    Background="{DynamicResource XuiSurface}"
+                    BorderBrush="{DynamicResource XuiLine}"
+                    BorderThickness="1"
+                    BoxShadow="0 12 32 0 #2610192a"
+                    CornerRadius="12">
+                    <StackPanel Spacing="13">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Classes="popover-title" Text="{x:Static resx:ResUI.TbSettingsTheme}" />
+                            <TextBlock
+                                x:Name="tbThemeSummary"
+                                Grid.Column="1"
+                                Classes="label"
+                                VerticalAlignment="Center" />
+                        </Grid>
+                        <TextBlock
+                            Classes="label"
+                            Margin="0,-8,0,0"
+                            Text="调整界面明暗与强调色" />
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Button
+                                x:Name="btnThemeLight"
+                                Classes="theme-option"
+                                Click="ThemeOption_Click"
+                                Tag="Light">
+                                <Grid RowDefinitions="Auto,Auto" RowSpacing="8">
+                                    <Border
+                                        Height="48"
+                                        Background="#f1f4f8"
+                                        BorderBrush="#d9e1eb"
+                                        BorderThickness="1"
+                                        CornerRadius="5">
+                                        <StackPanel Margin="8,7" Spacing="4">
+                                            <Border Width="52" Height="4" Background="#cbd7e5" CornerRadius="2" HorizontalAlignment="Left" />
+                                            <Border Width="76" Height="3" Background="#dbe3ed" CornerRadius="3" />
+                                            <Border Width="62" Height="3" Background="#dbe3ed" CornerRadius="3" />
+                                            <Border Width="68" Height="3" Background="#dbe3ed" CornerRadius="3" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+                                        <TextBlock x:Name="tbLightLabel" Text="浅色" FontSize="12" Foreground="{DynamicResource XuiText}" />
+                                        <Border x:Name="lightCheck" Grid.Column="1" Classes="option-check">
+                                            <TextBlock Text="✓" />
+                                        </Border>
+                                    </Grid>
+                                </Grid>
+                            </Button>
+                            <Button
+                                x:Name="btnThemeDark"
+                                Grid.Column="1"
+                                Classes="theme-option"
+                                Click="ThemeOption_Click"
+                                Tag="Dark">
+                                <Grid RowDefinitions="Auto,Auto" RowSpacing="8">
+                                    <Border
+                                        Height="48"
+                                        Background="#0d141d"
+                                        BorderBrush="#26374b"
+                                        BorderThickness="1"
+                                        CornerRadius="5">
+                                        <StackPanel Margin="8,7" Spacing="4">
+                                            <Border Width="52" Height="4" Background="#2f4661" CornerRadius="2" HorizontalAlignment="Left" />
+                                            <Border Width="76" Height="3" Background="#223246" CornerRadius="3" />
+                                            <Border Width="62" Height="3" Background="#223246" CornerRadius="3" />
+                                            <Border Width="68" Height="3" Background="#223246" CornerRadius="3" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+                                        <TextBlock x:Name="tbDarkLabel" Text="深色" FontSize="12" Foreground="{DynamicResource XuiText}" />
+                                        <Border x:Name="darkCheck" Grid.Column="1" Classes="option-check">
+                                            <TextBlock Text="✓" />
+                                        </Border>
+                                    </Grid>
+                                </Grid>
+                            </Button>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*">
+                            <TextBlock x:Name="tbAccentLabel" Classes="label" Text="强调色" VerticalAlignment="Center" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="3" HorizontalAlignment="Right">
+                                <Button x:Name="btnAccentGreen" Classes="accent-option" Click="AccentOption_Click" Tag="green" ToolTip.Tip="绿色（默认）">
+                                    <Border Classes="accent-dot" Background="#157a52" />
+                                </Button>
+                                <Button x:Name="btnAccentBlue" Classes="accent-option" Click="AccentOption_Click" Tag="blue" ToolTip.Tip="蓝色">
+                                    <Border Classes="accent-dot" Background="#2563eb" />
+                                </Button>
+                                <Button x:Name="btnAccentViolet" Classes="accent-option" Click="AccentOption_Click" Tag="violet" ToolTip.Tip="靛紫">
+                                    <Border Classes="accent-dot" Background="#6554d9" />
+                                </Button>
+                                <Button x:Name="btnAccentOrange" Classes="accent-option" Click="AccentOption_Click" Tag="orange" ToolTip.Tip="琥珀">
+                                    <Border Classes="accent-dot" Background="#b65a1b" />
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+
+                        <Border Height="1" Background="{DynamicResource XuiLineSoft}" />
+
+                        <TextBlock x:Name="tbThemeNote" Classes="note" Text="亮色与深色共用同一套语义色；默认绿色，切换后立即生效。" />
+                    </StackPanel>
+                </Border>
+            </Flyout>
+        </Button.Flyout>
+    </Button>
+</UserControl>

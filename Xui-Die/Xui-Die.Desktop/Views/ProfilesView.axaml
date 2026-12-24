@@ -1,0 +1,1002 @@
+<UserControl
+    x:Class="v2rayN.Desktop.Views.ProfilesView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:conv="using:v2rayN.Desktop.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:dto="clr-namespace:ServiceLib.Models.Dto;assembly=ServiceLib"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="clr-namespace:ServiceLib.Models.Entities;assembly=ServiceLib"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    x:Name="Root"
+    d:DesignHeight="650"
+    d:DesignWidth="1380"
+    x:DataType="vms:ProfilesViewModel"
+    Design.DataContext="{x:Static dd:DesignData.Profiles}"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <conv:DelayColorConverter x:Key="DelayColorConverter" />
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <Style Selector="Border.protocol-pill">
+            <Setter Property="Background" Value="{DynamicResource XuiSurface3}" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Padding" Value="6,2" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
+        <Style Selector="Border.protocol-pill TextBlock">
+            <Setter Property="FontSize" Value="10.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource XuiText2}" />
+        </Style>
+        <Style Selector="Border.active-pill">
+            <Setter Property="Background" Value="{DynamicResource XuiAccentSelectedBrush}" />
+            <Setter Property="CornerRadius" Value="7" />
+            <Setter Property="Padding" Value="5,1" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Border.active-pill TextBlock">
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="Foreground" Value="{DynamicResource XuiAccentBrush}" />
+        </Style>
+        <Style Selector="Button.pager-num">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource XuiText2}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="MinWidth" Value="27" />
+            <Setter Property="Padding" Value="5,4" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.pager-num:pointerover">
+            <Setter Property="Background" Value="{DynamicResource XuiSurface2}" />
+        </Style>
+        <Style Selector="Button.pager-num.active">
+            <Setter Property="Background" Value="{DynamicResource XuiAccentSolidBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="Button.drawer-danger">
+            <Setter Property="Foreground" Value="{DynamicResource XuiErr}" />
+        </Style>
+        <Style Selector="Border.drawer-pill">
+            <Setter Property="Background" Value="{DynamicResource XuiSurface2}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource XuiLine}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="8,3" />
+        </Style>
+        <Style Selector="Border.drawer-pill TextBlock">
+            <Setter Property="FontSize" Value="10.5" />
+            <Setter Property="Foreground" Value="{DynamicResource XuiText2}" />
+        </Style>
+        <Style Selector="Border.drawer-pill.accent">
+            <Setter Property="Background" Value="{DynamicResource XuiAccentSelectedBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="Border.drawer-pill.accent TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource XuiAccentBrush}" />
+        </Style>
+        <Style Selector="Border.drawer-stat">
+            <Setter Property="Background" Value="{DynamicResource XuiSurface2}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource XuiLine}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="9,9" />
+        </Style>
+        <Style Selector="TextBlock.drawer-stat-label">
+            <Setter Property="FontSize" Value="10.5" />
+            <Setter Property="Foreground" Value="{DynamicResource XuiMuted}" />
+        </Style>
+        <Style Selector="TextBlock.drawer-stat-value">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+        </Style>
+        <Style Selector="TextBlock.drawer-section">
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="Foreground" Value="{DynamicResource XuiMuted}" />
+            <Setter Property="Margin" Value="0,2,0,0" />
+        </Style>
+        <Style Selector="Border.drawer-row">
+            <Setter Property="BorderBrush" Value="{DynamicResource XuiLineSoft}" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="Padding" Value="10,7" />
+        </Style>
+        <Style Selector="Border.drawer-row.last">
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="Border.drawer-row TextBlock.field-label">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Foreground" Value="{DynamicResource XuiMuted}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Border.drawer-row SelectableTextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+        <Style Selector="ListBox.group-tabs ListBoxItem">
+            <Setter Property="Padding" Value="10,4" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid x:Name="rootGrid">
+        <Border Classes="xui-card" ClipToBounds="False">
+            <Grid RowDefinitions="Auto,Auto,*,Auto">
+                <!-- Title, subscription tabs, and primary actions share one aligned header. -->
+                <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" Margin="14,10,14,0">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+                        <TextBlock Classes="xui-title" Text="{x:Static resx:ResUI.UiProfilesTitle}" FontSize="15.5" />
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock
+                                Text="{Binding ProfileItems.Count}"
+                                FontSize="11.5"
+                                Foreground="{DynamicResource XuiMuted}" />
+                            <TextBlock Text=" 条" FontSize="11.5" Foreground="{DynamicResource XuiMuted}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <ScrollViewer
+                        Grid.Column="1"
+                        Margin="16,0,0,0"
+                        HorizontalScrollBarVisibility="Hidden"
+                        VerticalScrollBarVisibility="Disabled">
+                        <StackPanel Orientation="Horizontal" Spacing="3" VerticalAlignment="Center">
+                            <ListBox
+                                x:Name="lstGroup"
+                                DisplayMemberBinding="{Binding Remarks}"
+                                ItemsSource="{Binding SubItems}"
+                                Classes="group-tabs"
+                                VerticalAlignment="Center">
+                                <ListBox.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ListBox.ItemsPanel>
+                                <ListBox.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem x:Name="menuSubEdit" Header="{x:Static resx:ResUI.menuSubEdit}" />
+                                        <MenuItem x:Name="menuSubAdd" Header="{x:Static resx:ResUI.menuSubAdd}" />
+                                        <MenuItem x:Name="menuSubDelete" Header="{x:Static resx:ResUI.menuSubDelete}" />
+                                    </ContextMenu>
+                                </ListBox.ContextMenu>
+                            </ListBox>
+                            <Button
+                                x:Name="btnEditSub"
+                                Classes="xui-icon"
+                                Content="✎"
+                                FontSize="12"
+                                Padding="6,3"
+                                ToolTip.Tip="{x:Static resx:ResUI.menuSubEdit}" />
+                            <Button
+                                x:Name="btnAddSub"
+                                Classes="xui-icon"
+                                Content="＋"
+                                FontSize="13"
+                                Padding="6,3"
+                                ToolTip.Tip="{x:Static resx:ResUI.menuSubAdd}" />
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <Button
+                            x:Name="btnRestartService"
+                            Classes="xui-soft"
+                            Content="{x:Static resx:ResUI.menuReload}"
+                            FontSize="12" />
+                        <Button x:Name="btnNewServer" Classes="xui-primary" FontSize="12" Content="＋ 新建线路">
+                            <Button.Flyout>
+                                <MenuFlyout Placement="BottomEdgeAlignedRight" FlyoutPresenterClasses="xui-menu">
+                                    <MenuItem Header="导入">
+                                        <MenuItem
+                                            Header="{x:Static resx:ResUI.menuAddServerViaClipboard}"
+                                            InputGesture="Ctrl+V"
+                                            Click="NewServerMenu_Click"
+                                            Tag="AddServerViaClipboardCmd" />
+                                        <MenuItem
+                                            Header="{x:Static resx:ResUI.menuAddServerViaScan}"
+                                            InputGesture="Ctrl+S"
+                                            Click="NewServerMenu_Click"
+                                            Tag="AddServerViaScanCmd" />
+                                        <MenuItem
+                                            Header="{x:Static resx:ResUI.menuAddServerViaImage}"
+                                            Click="NewServerMenu_Click"
+                                            Tag="AddServerViaImageCmd" />
+                                    </MenuItem>
+                                    <Separator />
+                                    <MenuItem
+                                        Header="{x:Static resx:ResUI.menuAddCustomServer}"
+                                        Click="NewServerMenu_Click"
+                                        Tag="AddCustomServerCmd" />
+                                    <MenuItem
+                                        Header="{x:Static resx:ResUI.menuAddPolicyGroupServer}"
+                                        Click="NewServerMenu_Click"
+                                        Tag="AddPolicyGroupServerCmd" />
+                                    <MenuItem
+                                        Header="{x:Static resx:ResUI.menuAddProxyChainServer}"
+                                        Click="NewServerMenu_Click"
+                                        Tag="AddProxyChainServerCmd" />
+                                    <MenuItem
+                                        Header="{x:Static resx:ResUI.menuAddCustomOutboundServer}"
+                                        Click="NewServerMenu_Click"
+                                        Tag="AddCustomOutboundServerCmd" />
+                                    <Separator />
+                                    <MenuItem
+                                        Header="{x:Static resx:ResUI.menuAddVmessServer}"
+                                        Click="NewServerMenu_Click"
+                                        Tag="AddVmessServerCmd" />
+                                    <MenuItem
+                                        Header="{x:Static resx:ResUI.menuAddVlessServer}"
+                                        Click="NewServerMenu_Click"
+                                        Tag="AddVlessServerCmd" />
+                                    <MenuItem
+                                        Header="{x:Static resx:ResUI.menuAddShadowsocksServer}"
+                                        Click="NewServerMenu_Click"
+                                        Tag="AddShadowsocksServerCmd" />
+                                    <MenuItem
+                                        Header="{x:Static resx:ResUI.menuAddTrojanServer}"
+                                        Click="NewServerMenu_Click"
+                                        Tag="AddTrojanServerCmd" />
+                                    <MenuItem
+                                        Header="{x:Static resx:ResUI.menuAddHysteria2Server}"
+                                        Click="NewServerMenu_Click"
+                                        Tag="AddHysteria2ServerCmd" />
+                                    <MenuItem
+                                        Header="{x:Static resx:ResUI.menuAddWireguardServer}"
+                                        Click="NewServerMenu_Click"
+                                        Tag="AddWireguardServerCmd" />
+                                    <MenuItem
+                                        Header="{x:Static resx:ResUI.menuAddMasqueServer}"
+                                        Click="NewServerMenu_Click"
+                                        Tag="AddMasqueServerCmd" />
+                                    <MenuItem
+                                        Header="{x:Static resx:ResUI.menuAddSocksServer}"
+                                        Click="NewServerMenu_Click"
+                                        Tag="AddSocksServerCmd" />
+                                    <MenuItem
+                                        Header="{x:Static resx:ResUI.menuAddHttpServer}"
+                                        Click="NewServerMenu_Click"
+                                        Tag="AddHttpServerCmd" />
+                                    <Separator />
+                                    <MenuItem
+                                        Header="{x:Static resx:ResUI.menuAddTuicServer}"
+                                        Click="NewServerMenu_Click"
+                                        Tag="AddTuicServerCmd" />
+                                    <MenuItem
+                                        Header="{x:Static resx:ResUI.menuAddAnytlsServer}"
+                                        Click="NewServerMenu_Click"
+                                        Tag="AddAnytlsServerCmd" />
+                                    <MenuItem
+                                        Header="{x:Static resx:ResUI.menuAddNaiveServer}"
+                                        Click="NewServerMenu_Click"
+                                        Tag="AddNaiveServerCmd" />
+                                </MenuFlyout>
+                            </Button.Flyout>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Search and list-only actions. -->
+                <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Margin="14,8,14,7">
+                    <TextBox
+                        x:Name="txtServerFilter"
+                        Grid.Column="0"
+                        Width="310"
+                        VerticalContentAlignment="Center"
+                        PlaceholderText="筛选线路，按回车执行"
+                        ToolTip.Tip="{x:Static resx:ResUI.MsgServerTitle}"
+                        Classes="xui-input" />
+                    <Border Grid.Column="2" Classes="xui-toolrail" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Spacing="1" VerticalAlignment="Center">
+                        <Button
+                            x:Name="btnColumnSettings"
+                            Classes="xui-tool accent"
+                            ToolTip.Tip="选择要显示的表格列">
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <TextBlock Text="▦" FontSize="13" VerticalAlignment="Center" />
+                                <TextBlock Text="显示列" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <Button.Flyout>
+                                <Flyout Placement="BottomEdgeAlignedRight">
+                                    <StackPanel Width="196" Spacing="2">
+                                        <TextBlock
+                                            Classes="xui-section-title"
+                                            Text="显示的列" />
+                                        <TextBlock
+                                            Classes="xui-muted"
+                                            Margin="0,0,0,4"
+                                            FontSize="11"
+                                            Text="默认显示 8 列，可开启其余信息列。"
+                                            TextWrapping="Wrap" />
+                                        <Border Height="1" Background="{DynamicResource XuiLineSoft}" Margin="0,2,0,5" />
+                                        <CheckBox x:Name="chkColumnAddress" Tag="Address" Content="地址" FontSize="12" Click="ColumnOption_Click" />
+                                        <CheckBox x:Name="chkColumnPort" Tag="Port" Content="端口" FontSize="12" Click="ColumnOption_Click" />
+                                        <CheckBox x:Name="chkColumnNetwork" Tag="Network" Content="传输" FontSize="12" Click="ColumnOption_Click" />
+                                        <CheckBox x:Name="chkColumnStreamSecurity" Tag="StreamSecurity" Content="传输安全" FontSize="12" Click="ColumnOption_Click" />
+                                        <CheckBox x:Name="chkColumnSubRemarks" Tag="SubRemarks" Content="订阅" FontSize="12" Click="ColumnOption_Click" />
+                                        <CheckBox x:Name="chkColumnIpInfo" Tag="IpInfo" Content="解析 IP" FontSize="12" Click="ColumnOption_Click" />
+                                    </StackPanel>
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
+                        <Border
+                            Width="1"
+                            Height="16"
+                            Margin="3,0"
+                            VerticalAlignment="Center"
+                            Background="{DynamicResource XuiLine}" />
+                        <Button
+                            x:Name="btnAutofitColumnWidth"
+                            Classes="xui-tool">
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <TextBlock Text="↔" FontSize="12" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Static resx:ResUI.menuProfileAutofitColumnWidth}" />
+                            </StackPanel>
+                        </Button>
+                        <Button
+                            x:Name="btnFastRealPing"
+                            Classes="xui-tool">
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <TextBlock Text="◎" FontSize="12" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Static resx:ResUI.menuFastRealPing}" />
+                            </StackPanel>
+                        </Button>
+                        <Button
+                            x:Name="menuMixedTestServer"
+                            Classes="xui-tool">
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <TextBlock Text="⇉" FontSize="12" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Static resx:ResUI.menuMixedTestServer}" />
+                            </StackPanel>
+                        </Button>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <DataGrid
+                    x:Name="lstProfiles"
+                    Grid.Row="2"
+                    AutoGenerateColumns="False"
+                    BorderThickness="0"
+                    CanUserReorderColumns="True"
+                    CanUserResizeColumns="True"
+                    Classes.InsetContent="True"
+                    ColumnHeaderHeight="34"
+                    GridLinesVisibility="Horizontal"
+                    HeadersVisibility="Column"
+                    HorizontalGridLinesBrush="{DynamicResource XuiLineSoft}"
+                    IsReadOnly="True"
+                    RowHeight="38"
+                    SelectionMode="Extended">
+                    <DataGrid.KeyBindings>
+                        <KeyBinding Command="{Binding Export2ShareUrlCmd}" Gesture="Ctrl+C" />
+                        <KeyBinding Command="{Binding SetDefaultServerCmd}" Gesture="Enter" />
+                    </DataGrid.KeyBindings>
+                    <DataGrid.ContextMenu>
+                        <ContextMenu Classes="xui-menu">
+                            <MenuItem
+                                x:Name="menuSetDefaultServer"
+                                Header="{x:Static resx:ResUI.menuSetDefaultServer}"
+                                InputGesture="Enter" />
+                            <MenuItem
+                                x:Name="menuEditServer"
+                                Header="{x:Static resx:ResUI.menuEditServer}"
+                                InputGesture="Ctrl+D" />
+                            <MenuItem x:Name="menuCopyServer" Header="{x:Static resx:ResUI.menuCopyServer}" />
+                            <MenuItem
+                                x:Name="menuRemoveServer"
+                                Header="{x:Static resx:ResUI.menuRemoveServer}"
+                                InputGesture="Back" />
+                            <MenuItem x:Name="menuRemoveDuplicateServer" Header="{x:Static resx:ResUI.menuRemoveDuplicateServer}" />
+                            <MenuItem x:Name="menuRemoveInvalidServerResult" Header="{x:Static resx:ResUI.menuRemoveInvalidServerResult}" />
+                            <Separator />
+                            <MenuItem
+                                x:Name="menuTcpingServer"
+                                Header="{x:Static resx:ResUI.menuTcpingServer}"
+                                InputGesture="Ctrl+O" />
+                            <MenuItem
+                                x:Name="menuRealPingServer"
+                                Header="{x:Static resx:ResUI.menuRealPingServer}"
+                                InputGesture="Ctrl+R" />
+                            <MenuItem
+                                x:Name="menuSpeedServer"
+                                Header="{x:Static resx:ResUI.menuSpeedServer}"
+                                InputGesture="Ctrl+T" />
+                            <MenuItem x:Name="menuUdpTestServer" Header="{x:Static resx:ResUI.menuUdpTestServer}" />
+                            <MenuItem x:Name="menuSortServerResult" Header="{x:Static resx:ResUI.menuSortServerResult}" />
+                            <Separator />
+                            <MenuItem
+                                x:Name="menuMoveToGroup"
+                                Header="{x:Static resx:ResUI.menuMoveToGroup}"
+                                ItemsSource="{Binding DataContext.SubItems, ElementName=Root}">
+                                <MenuItem.ItemTemplate>
+                                    <DataTemplate x:DataType="models:SubItem">
+                                        <MenuItem
+                                            Command="{Binding DataContext.MoveToGroupCmd, ElementName=Root}"
+                                            CommandParameter="{Binding}"
+                                            Header="{Binding Remarks}" />
+                                    </DataTemplate>
+                                </MenuItem.ItemTemplate>
+                            </MenuItem>
+                            <MenuItem Header="{x:Static resx:ResUI.menuMoveTo}">
+                                <MenuItem
+                                    x:Name="menuMoveTop"
+                                    Header="{x:Static resx:ResUI.menuMoveTop}"
+                                    InputGesture="T" />
+                                <MenuItem
+                                    x:Name="menuMoveUp"
+                                    Header="{x:Static resx:ResUI.menuMoveUp}"
+                                    InputGesture="U" />
+                                <MenuItem
+                                    x:Name="menuMoveDown"
+                                    Header="{x:Static resx:ResUI.menuMoveDown}"
+                                    InputGesture="D" />
+                                <MenuItem
+                                    x:Name="menuMoveBottom"
+                                    Header="{x:Static resx:ResUI.menuMoveBottom}"
+                                    InputGesture="B" />
+                            </MenuItem>
+                            <MenuItem
+                                x:Name="menuSelectAll"
+                                Header="{x:Static resx:ResUI.menuSelectAll}"
+                                InputGesture="Ctrl+A" />
+                            <Separator />
+                            <MenuItem
+                                x:Name="menuShareServer"
+                                Header="{x:Static resx:ResUI.menuShareServer}"
+                                InputGesture="Ctrl+F" />
+                            <MenuItem Header="{x:Static resx:ResUI.menuExportConfig}">
+                                <MenuItem x:Name="menuExport2ClientConfig" Header="{x:Static resx:ResUI.menuExport2ClientConfig}" />
+                                <MenuItem x:Name="menuExport2ClientConfigClipboard" Header="{x:Static resx:ResUI.menuExport2ClientConfigClipboard}" />
+                                <Separator />
+                                <MenuItem
+                                    x:Name="menuExport2ShareUrl"
+                                    Header="{x:Static resx:ResUI.menuExport2ShareUrl}"
+                                    InputGesture="Ctrl+C" />
+                                <MenuItem x:Name="menuExport2ShareUrlBase64" Header="{x:Static resx:ResUI.menuExport2ShareUrlBase64}" />
+                                <MenuItem x:Name="menuExport2InnerUri" Header="{x:Static resx:ResUI.menuExport2InnerUri}" />
+                            </MenuItem>
+                            <Separator />
+                            <MenuItem Header="{x:Static resx:ResUI.menuGenGroupServer}">
+                                <MenuItem x:Name="menuGenGroupAllServer" Header="{x:Static resx:ResUI.menuAllServers}" />
+                                <MenuItem x:Name="menuGenGroupRegionServer" Header="{x:Static resx:ResUI.menuGenRegionGroup}" />
+                            </MenuItem>
+                        </ContextMenu>
+                    </DataGrid.ContextMenu>
+
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn
+                            Width="78"
+                            SortMemberPath="ConfigType"
+                            Tag="ConfigType">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="{x:Static resx:ResUI.LvServiceType}" />
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="dto:ProfileItemModel">
+                                    <Border Classes="protocol-pill" Margin="9,0">
+                                        <TextBlock Text="{Binding ConfigType}" />
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn
+                            Width="*"
+                            MinWidth="150"
+                            SortMemberPath="Remarks"
+                            Tag="Remarks">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="{x:Static resx:ResUI.LvRemarks}" />
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="dto:ProfileItemModel">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="7" Margin="10,0">
+                                        <TextBlock
+                                            VerticalAlignment="Center"
+                                            Text="{Binding Remarks}"
+                                            TextTrimming="CharacterEllipsis"
+                                            ToolTip.Tip="{Binding Remarks}" />
+                                        <Border Grid.Column="1" Classes="active-pill" IsVisible="{Binding IsActive}">
+                                            <TextBlock Text="当前" />
+                                        </Border>
+                                    </Grid>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn
+                            Width="70"
+                            SortMemberPath="Delay"
+                            Tag="DelayVal">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="{x:Static resx:ResUI.LvTestDelay}" />
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="dto:ProfileItemModel">
+                                    <StackPanel
+                                        Orientation="Horizontal"
+                                        Spacing="5"
+                                        Margin="11,0"
+                                        VerticalAlignment="Center">
+                                        <Border
+                                            Width="5"
+                                            Height="5"
+                                            CornerRadius="3"
+                                            Background="{Binding Delay, Converter={StaticResource DelayColorConverter}}" />
+                                        <TextBlock
+                                            VerticalAlignment="Center"
+                                            FontSize="12"
+                                            Foreground="{Binding Delay, Converter={StaticResource DelayColorConverter}}"
+                                            Text="{Binding DelayVal, Mode=OneWay}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn
+                            Width="86"
+                            SortMemberPath="Speed"
+                            Tag="SpeedVal">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="{x:Static resx:ResUI.LvTestSpeed}" />
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="dto:ProfileItemModel">
+                                    <TextBlock
+                                        Margin="0,0,12,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontSize="12"
+                                        Text="{Binding SpeedVal}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn
+                            Width="96"
+                            SortMemberPath="TodayDown"
+                            Tag="TodayDown">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="{x:Static resx:ResUI.LvTodayDownloadDataAmount}" />
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="dto:ProfileItemModel">
+                                    <TextBlock
+                                        Margin="0,0,12,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontSize="12"
+                                        Text="{Binding TodayDown}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn
+                            Width="96"
+                            SortMemberPath="TodayUp"
+                            Tag="TodayUp">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="{x:Static resx:ResUI.LvTodayUploadDataAmount}" />
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="dto:ProfileItemModel">
+                                    <TextBlock
+                                        Margin="0,0,12,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontSize="12"
+                                        Text="{Binding TodayUp}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn
+                            Width="96"
+                            SortMemberPath="TotalUp"
+                            Tag="TotalUp">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="{x:Static resx:ResUI.LvTotalUploadDataAmount}" />
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="dto:ProfileItemModel">
+                                    <TextBlock
+                                        Margin="0,0,12,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontSize="12"
+                                        Text="{Binding TotalUp}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn
+                            Width="96"
+                            SortMemberPath="TotalDown"
+                            Tag="TotalDown">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="{x:Static resx:ResUI.LvTotalDownloadDataAmount}" />
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="dto:ProfileItemModel">
+                                    <TextBlock
+                                        Margin="0,0,12,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        FontSize="12"
+                                        Text="{Binding TotalDown}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn
+                            Width="120"
+                            SortMemberPath="Address"
+                            Tag="Address">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="{x:Static resx:ResUI.LvAddress}" />
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="dto:ProfileItemModel">
+                                    <TextBlock
+                                        Margin="10,0"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Address}"
+                                        TextTrimming="CharacterEllipsis" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn
+                            Width="60"
+                            SortMemberPath="Port"
+                            Tag="Port">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="{x:Static resx:ResUI.LvPort}" />
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="dto:ProfileItemModel">
+                                    <TextBlock Margin="10,0" VerticalAlignment="Center" Text="{Binding Port}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn
+                            Width="100"
+                            SortMemberPath="Network"
+                            Tag="Network">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="{x:Static resx:ResUI.LvTransportProtocol}" />
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="dto:ProfileItemModel">
+                                    <TextBlock Margin="10,0" VerticalAlignment="Center" Text="{Binding Network}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn
+                            Width="100"
+                            SortMemberPath="StreamSecurity"
+                            Tag="StreamSecurity">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="{x:Static resx:ResUI.LvTLS}" />
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="dto:ProfileItemModel">
+                                    <TextBlock Margin="10,0" VerticalAlignment="Center" Text="{Binding StreamSecurity}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn
+                            Width="100"
+                            SortMemberPath="SubRemarks"
+                            Tag="SubRemarks">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="{x:Static resx:ResUI.LvSubscription}" />
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="dto:ProfileItemModel">
+                                    <TextBlock
+                                        Margin="10,0"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding SubRemarks}"
+                                        TextTrimming="CharacterEllipsis" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn
+                            Width="100"
+                            SortMemberPath="IpInfo"
+                            Tag="IpInfo">
+                            <DataGridTemplateColumn.Header>
+                                <TextBlock Text="{x:Static resx:ResUI.LvTestIpInfo}" />
+                            </DataGridTemplateColumn.Header>
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="dto:ProfileItemModel">
+                                    <SelectableTextBlock
+                                        Margin="10,0"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding IpInfo, Mode=OneWay}"
+                                        TextTrimming="CharacterEllipsis" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- Not persisted as a user column: the detail drawer entry point. -->
+                        <DataGridTemplateColumn Width="38" CanUserResize="False">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate x:DataType="dto:ProfileItemModel">
+                                    <Button
+                                        Classes="row-more"
+                                        Content="›"
+                                        Click="RowMore_Click"
+                                        ToolTip.Tip="查看线路详情" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- Pagination stays attached to the list card, independent of list size. -->
+                <Border Grid.Row="3" BorderBrush="{DynamicResource XuiLineSoft}" BorderThickness="0,1,0,0">
+                    <Grid ColumnDefinitions="*,Auto,*" Height="42" Margin="14,0">
+                        <TextBlock
+                            x:Name="tbPageSummary"
+                            Grid.Column="0"
+                            VerticalAlignment="Center"
+                            FontSize="11.5"
+                            Foreground="{DynamicResource XuiMuted}" />
+                        <StackPanel
+                            Grid.Column="1"
+                            Orientation="Horizontal"
+                            Spacing="4"
+                            VerticalAlignment="Center">
+                            <Button
+                                x:Name="btnPrevPage"
+                                Classes="xui-plain"
+                                Content="上一页"
+                                FontSize="12"
+                                Click="PrevPage_Click" />
+                            <StackPanel x:Name="spPageNumbers" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" />
+                            <Button
+                                x:Name="btnNextPage"
+                                Classes="xui-plain"
+                                Content="下一页"
+                                FontSize="12"
+                                Click="NextPage_Click" />
+                        </StackPanel>
+                        <StackPanel
+                            Grid.Column="2"
+                            Orientation="Horizontal"
+                            Spacing="7"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                            <TextBlock
+                                Text="跳至"
+                                FontSize="11.5"
+                                VerticalAlignment="Center"
+                                Foreground="{DynamicResource XuiMuted}" />
+                            <TextBox
+                                x:Name="txtJumpPage"
+                                Width="42"
+                                MinHeight="28"
+                                Padding="4,2"
+                                TextAlignment="Center"
+                                FontSize="12"
+                                Classes="xui-input" />
+                            <TextBlock
+                                Text="页"
+                                FontSize="11.5"
+                                VerticalAlignment="Center"
+                                Foreground="{DynamicResource XuiMuted}" />
+                            <Button
+                                x:Name="btnJumpPage"
+                                Classes="xui-soft"
+                                Content="前往"
+                                FontSize="11.5"
+                                MinHeight="28"
+                                Padding="10,4"
+                                Click="JumpPage_Click" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- The reference's "more" affordance: a right-hand drawer over the list area. -->
+        <Grid
+            x:Name="drawerLayer"
+            Margin="0,0,0,-278"
+            IsVisible="False"
+            ClipToBounds="False"
+            ColumnDefinitions="*,396"
+            ZIndex="20">
+            <Border
+                x:Name="drawerBackdrop"
+                Grid.Column="0"
+                Background="{DynamicResource XuiOverlay}"
+                CornerRadius="12" />
+            <Border
+                x:Name="drawerPanel"
+                Grid.Column="1"
+                Background="{DynamicResource XuiSurface}"
+                BorderBrush="{DynamicResource XuiLine}"
+                BorderThickness="1,0,0,0"
+                CornerRadius="0,12,12,0"
+                BoxShadow="-10 0 28 0 #2610192a">
+                <Grid RowDefinitions="Auto,*,Auto">
+                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="18,13,12,6">
+                        <TextBlock
+                            Text="线路详情"
+                            FontSize="11.5"
+                            Foreground="{DynamicResource XuiMuted}"
+                            VerticalAlignment="Center" />
+                        <Button
+                            x:Name="btnCloseDrawer"
+                            Grid.Column="1"
+                            Classes="xui-plain"
+                            Content="收起 ›"
+                            FontSize="11.5"
+                            Padding="8,4"
+                            Click="CloseDrawer_Click" />
+                    </Grid>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="18,0,18,12" Spacing="11">
+                            <TextBlock
+                                Text="{Binding SelectedProfile.Remarks}"
+                                FontSize="20"
+                                FontWeight="Bold"
+                                Foreground="{DynamicResource XuiText}"
+                                TextWrapping="Wrap" />
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Border Classes="drawer-pill">
+                                    <TextBlock Text="{Binding SelectedProfile.ConfigType}" />
+                                </Border>
+                                <Border Classes="drawer-pill accent" IsVisible="{Binding SelectedProfile.IsActive}">
+                                    <TextBlock Text="当前线路" />
+                                </Border>
+                                <Border Classes="drawer-pill">
+                                    <TextBlock Text="{Binding SelectedProfile.SubRemarks}" />
+                                </Border>
+                            </StackPanel>
+
+                            <Border Classes="drawer-stat" Margin="0,2,0,0">
+                                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="6">
+                                    <StackPanel Grid.Column="0" Spacing="3">
+                                        <TextBlock Classes="drawer-stat-label" Text="延迟" />
+                                        <TextBlock Classes="drawer-stat-value" Text="{Binding SelectedProfile.DelayVal}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1" Spacing="3">
+                                        <TextBlock Classes="drawer-stat-label" Text="速度" />
+                                        <TextBlock Classes="drawer-stat-value" Text="{Binding SelectedProfile.SpeedVal}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Spacing="3">
+                                        <TextBlock Classes="drawer-stat-label" Text="今日下载" />
+                                        <TextBlock Classes="drawer-stat-value" FontSize="12.5" Text="{Binding SelectedProfile.TodayDown}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="3" Spacing="3">
+                                        <TextBlock Classes="drawer-stat-label" Text="今日上传" />
+                                        <TextBlock Classes="drawer-stat-value" FontSize="12.5" Text="{Binding SelectedProfile.TodayUp}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <TextBlock Classes="drawer-section" Text="连接信息" />
+                            <Border
+                                Background="{DynamicResource XuiSurface}"
+                                BorderBrush="{DynamicResource XuiLine}"
+                                BorderThickness="1"
+                                CornerRadius="8">
+                                <StackPanel>
+                                    <Border Classes="drawer-row">
+                                        <Grid ColumnDefinitions="78,*">
+                                            <TextBlock Classes="field-label" Text="地址" />
+                                            <SelectableTextBlock Grid.Column="1" Text="{Binding SelectedProfile.Address}" />
+                                        </Grid>
+                                    </Border>
+                                    <Border Classes="drawer-row">
+                                        <Grid ColumnDefinitions="78,*">
+                                            <TextBlock Classes="field-label" Text="端口" />
+                                            <SelectableTextBlock Grid.Column="1" Text="{Binding SelectedProfile.Port}" />
+                                        </Grid>
+                                    </Border>
+                                    <Border Classes="drawer-row">
+                                        <Grid ColumnDefinitions="78,*">
+                                            <TextBlock Classes="field-label" Text="传输" />
+                                            <SelectableTextBlock Grid.Column="1" Text="{Binding SelectedProfile.Network}" />
+                                        </Grid>
+                                    </Border>
+                                    <Border Classes="drawer-row">
+                                        <Grid ColumnDefinitions="78,*">
+                                            <TextBlock Classes="field-label" Text="安全" />
+                                            <SelectableTextBlock Grid.Column="1" Text="{Binding SelectedProfile.StreamSecurity}" />
+                                        </Grid>
+                                    </Border>
+                                    <Border Classes="drawer-row last">
+                                        <Grid ColumnDefinitions="78,*">
+                                            <TextBlock Classes="field-label" Text="订阅" />
+                                            <SelectableTextBlock Grid.Column="1" Text="{Binding SelectedProfile.SubRemarks}" />
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+
+                            <TextBlock Classes="drawer-section" Text="网络与流量" />
+                            <Border
+                                Background="{DynamicResource XuiSurface}"
+                                BorderBrush="{DynamicResource XuiLine}"
+                                BorderThickness="1"
+                                CornerRadius="8">
+                                <StackPanel>
+                                    <Border Classes="drawer-row">
+                                        <Grid ColumnDefinitions="78,*">
+                                            <TextBlock Classes="field-label" Text="解析 IP" />
+                                            <SelectableTextBlock Grid.Column="1" Text="{Binding SelectedProfile.IpInfo}" />
+                                        </Grid>
+                                    </Border>
+                                    <Border Classes="drawer-row">
+                                        <Grid ColumnDefinitions="78,*">
+                                            <TextBlock Classes="field-label" Text="总上传" />
+                                            <SelectableTextBlock Grid.Column="1" Text="{Binding SelectedProfile.TotalUp}" />
+                                        </Grid>
+                                    </Border>
+                                    <Border Classes="drawer-row last">
+                                        <Grid ColumnDefinitions="78,*">
+                                            <TextBlock Classes="field-label" Text="总下载" />
+                                            <SelectableTextBlock Grid.Column="1" Text="{Binding SelectedProfile.TotalDown}" />
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+
+                            <TextBlock
+                                FontSize="11"
+                                Foreground="{DynamicResource XuiMuted}"
+                                TextWrapping="Wrap"
+                                Text="主表只固定保留 8 个常用字段；其余信息收在这里，点击表格行尾的箭头即可打开。" />
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <Border Grid.Row="2" BorderBrush="{DynamicResource XuiLine}" BorderThickness="0,1,0,0" Padding="16,12">
+                        <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="8">
+                            <Button
+                                x:Name="btnDrawerSetDefault"
+                                Classes="xui-primary"
+                                Content="设为当前线路"
+                                FontSize="12" />
+                            <Button
+                                x:Name="btnDrawerEdit"
+                                Grid.Column="1"
+                                Classes="xui-soft"
+                                Content="编辑"
+                                FontSize="12" />
+                            <Button
+                                x:Name="btnDrawerCopy"
+                                Grid.Column="2"
+                                Classes="xui-plain"
+                                Content="复制"
+                                HorizontalAlignment="Left"
+                                FontSize="12" />
+                            <Button
+                                x:Name="btnDrawerRemove"
+                                Grid.Column="3"
+                                Classes="xui-plain drawer-danger"
+                                Content="删除"
+                                FontSize="12" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

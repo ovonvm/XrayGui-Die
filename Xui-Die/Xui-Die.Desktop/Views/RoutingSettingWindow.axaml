@@ -1,0 +1,128 @@
+<Window Classes="xui xui-dialog"
+    x:Class="v2rayN.Desktop.Views.RoutingSettingWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    Title="{x:Static resx:ResUI.menuRoutingSetting}"
+    Width="980"
+    Height="660"
+    MinWidth="840"
+    MinHeight="520"
+    x:DataType="vms:RoutingSettingViewModel"
+    Design.DataContext="{x:Static dd:DesignData.RoutingSetting}"
+    ShowInTaskbar="False"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Grid Margin="24" RowDefinitions="Auto,Auto,*,Auto">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,16">
+            <StackPanel Spacing="4" VerticalAlignment="Center">
+                <TextBlock Classes="xui-title" FontSize="20" Text="{x:Static resx:ResUI.menuRoutingSetting}" />
+                <TextBlock Classes="xui-muted" Text="选择生效的规则列表；双击一行可查看并编辑其中的规则。" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Button x:Name="menuRoutingAdvancedAdd2" Classes="xui-primary">
+                    <StackPanel Orientation="Horizontal" Spacing="5">
+                        <TextBlock Text="+" FontSize="15" />
+                        <TextBlock Text="{x:Static resx:ResUI.menuRoutingAdvancedAdd}" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="menuRoutingAdvancedImportRules2" Classes="xui-soft"
+                        Content="{x:Static resx:ResUI.menuRoutingAdvancedImportRules}" />
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="1" Classes="xui-card" Padding="16,12" Margin="0,0,0,14">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="24">
+                <StackPanel Grid.Column="0" Spacing="6">
+                    <HyperlinkButton HorizontalAlignment="Left" Padding="0,2" Click="linkdomainStrategy_Click">
+                        <TextBlock Text="{x:Static resx:ResUI.TbdomainStrategy}" />
+                    </HyperlinkButton>
+                    <ComboBox x:Name="cmbdomainStrategy" HorizontalAlignment="Stretch" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="6">
+                    <HyperlinkButton HorizontalAlignment="Left" Padding="0,2" Click="linkdomainStrategy4Singbox_Click">
+                        <TextBlock Text="{x:Static resx:ResUI.TbdomainStrategy4Singbox}" />
+                    </HyperlinkButton>
+                    <ComboBox x:Name="cmbdomainStrategy4Singbox" HorizontalAlignment="Stretch" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Classes="xui-card" ClipToBounds="True">
+            <Grid RowDefinitions="Auto,*">
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="16,12,16,8">
+                    <TextBlock Classes="xui-title" Text="{x:Static resx:ResUI.TbRoutingTabRuleList}" />
+                    <TextBlock Grid.Column="1" Classes="xui-muted" VerticalAlignment="Center"
+                               Text="{Binding RoutingItems.Count, StringFormat='共 {0} 项'}" />
+                </Grid>
+                <DataGrid
+                    Grid.Row="1"
+                    x:Name="lstRoutings"
+                    AutoGenerateColumns="False"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    CanUserResizeColumns="True"
+                    GridLinesVisibility="Horizontal"
+                    HeadersVisibility="Column"
+                    IsReadOnly="True"
+                    ItemsSource="{Binding RoutingItems}"
+                    SelectionMode="Extended">
+                    <DataGrid.KeyBindings>
+                        <KeyBinding Command="{Binding RoutingAdvancedSetDefaultCmd}" Gesture="Enter" />
+                    </DataGrid.KeyBindings>
+                    <DataGrid.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem x:Name="menuRoutingAdvancedAdd" Header="{x:Static resx:ResUI.menuRoutingAdvancedAdd}" />
+                            <MenuItem
+                                x:Name="menuRoutingAdvancedRemove"
+                                Header="{x:Static resx:ResUI.menuRoutingAdvancedRemove}"
+                                InputGesture="Back" />
+                            <MenuItem
+                                x:Name="menuRoutingAdvancedSelectAll"
+                                Header="{x:Static resx:ResUI.menuSelectAll}"
+                                InputGesture="Ctrl+A" />
+                            <MenuItem
+                                x:Name="menuRoutingAdvancedSetDefault"
+                                Header="{x:Static resx:ResUI.menuRoutingAdvancedSetDefault}"
+                                InputGesture="Enter" />
+                            <Separator />
+                            <MenuItem x:Name="menuRoutingAdvancedImportRules" Header="{x:Static resx:ResUI.menuRoutingAdvancedImportRules}" />
+                        </ContextMenu>
+                    </DataGrid.ContextMenu>
+
+                    <DataGrid.Columns>
+                        <DataGridCheckBoxColumn Width="48" Binding="{Binding IsActive}" />
+                        <DataGridTextColumn
+                            Width="*"
+                            MinWidth="150"
+                            Binding="{Binding Remarks}"
+                            Header="{x:Static resx:ResUI.LvRemarks}" />
+                        <DataGridTextColumn
+                            Width="76"
+                            Binding="{Binding RuleNum}"
+                            Header="{x:Static resx:ResUI.LvCount}" />
+                        <DataGridTextColumn
+                            Width="70"
+                            Binding="{Binding Sort}"
+                            Header="{x:Static resx:ResUI.LvSort}" />
+                        <DataGridTextColumn
+                            Width="*"
+                            MinWidth="150"
+                            Binding="{Binding Url}"
+                            Header="{x:Static resx:ResUI.LvUrl}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Margin="0,14,0,0">
+            <TextBlock Classes="xui-muted" VerticalAlignment="Center"
+                       Text="Enter 设为默认　·　Delete 移除　·　右键打开更多操作" />
+            <Button Grid.Column="1" Classes="xui-soft" Content="{x:Static resx:ResUI.menuClose}" Click="btnClose_Click" />
+        </Grid>
+    </Grid>
+</Window>

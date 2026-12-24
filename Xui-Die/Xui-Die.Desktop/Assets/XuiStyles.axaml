@@ -1,0 +1,443 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style Selector="Window.xui">
+        <Setter Property="Background" Value="{DynamicResource XuiBg}" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+
+    <Style Selector="Border.xui-card">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiLine}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+    </Style>
+
+    <Style Selector="TextBlock.xui-title">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+    </Style>
+    <Style Selector="TextBlock.xui-muted">
+        <Setter Property="Foreground" Value="{DynamicResource XuiMuted}" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="TextBlock.xui-label">
+        <Setter Property="Foreground" Value="{DynamicResource XuiMuted}" />
+        <Setter Property="FontSize" Value="11" />
+    </Style>
+
+    <Style Selector="Button.xui-primary">
+        <Setter Property="Background" Value="{DynamicResource XuiAccentSolidBrush}" />
+        <Setter Property="Foreground" Value="#ffffff" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="7" />
+        <Setter Property="Padding" Value="13,7" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.xui-primary:pointerover">
+        <Setter Property="Background" Value="{DynamicResource XuiAccentSolidHoverBrush}" />
+        <Setter Property="Foreground" Value="#ffffff" />
+    </Style>
+    <Style Selector="Button.xui-soft">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface2}" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText2}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiLine}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="7" />
+        <Setter Property="Padding" Value="11,6" />
+        <Setter Property="MinHeight" Value="30" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.xui-soft:pointerover">
+        <Setter Property="Background" Value="{DynamicResource XuiSurfaceHover}" />
+    </Style>
+    <Style Selector="Button.xui-plain">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText2}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="10,6" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.xui-plain:pointerover">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface2}" />
+    </Style>
+    <Style Selector="Border.xui-toolrail">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface2}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiLine}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="9" />
+        <Setter Property="Padding" Value="4,1" />
+    </Style>
+    <Style Selector="Button.xui-tool">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText2}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Padding" Value="7,2" />
+        <Setter Property="MinHeight" Value="24" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.xui-tool:pointerover">
+        <Setter Property="Background" Value="{DynamicResource XuiSurfaceHover}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiLine}" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+    </Style>
+    <Style Selector="Button.xui-tool.accent">
+        <Setter Property="Background" Value="{DynamicResource XuiAccentSelectedBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiAccentRingBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiAccentBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.xui-tool.accent:pointerover">
+        <Setter Property="Background" Value="{DynamicResource XuiAccentSoftBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiAccentBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiAccentBrush}" />
+    </Style>
+    <Style Selector="Border.xui-runtime-tile">
+        <Setter Property="Background" Value="{DynamicResource XuiAccentSelectedBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiAccentRingBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="10,7" />
+    </Style>
+    <Style Selector="TextBlock.xui-runtime-label">
+        <Setter Property="Foreground" Value="{DynamicResource XuiAccentBrush}" />
+        <Setter Property="FontSize" Value="10.5" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style Selector="Menu.xui-nav">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Menu.xui-nav > MenuItem">
+        <Setter Property="Foreground" Value="{DynamicResource XuiText2}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="10,7" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Menu.xui-nav > MenuItem:pointerover">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface2}" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+    </Style>
+    <Style Selector="Menu.xui-nav > MenuItem:open">
+        <Setter Property="Background" Value="{DynamicResource XuiAccentSelectedBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiAccentBrush}" />
+    </Style>
+    <Style Selector="MenuFlyoutPresenter.xui-menu, ContextMenu.xui-menu">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiLine}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="6" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+    </Style>
+    <Style Selector="MenuItem.xui-mi">
+        <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="10,7" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+
+    <Style Selector="Window.xui DataGrid">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="GridLinesVisibility" Value="Horizontal" />
+        <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource XuiLineSoft}" />
+        <Setter Property="VerticalGridLinesBrush" Value="Transparent" />
+        <Setter Property="RowHeight" Value="40" />
+        <Setter Property="ColumnHeaderHeight" Value="34" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+    </Style>
+    <Style Selector="Window.xui DataGridColumnHeader">
+        <Setter Property="Background" Value="{DynamicResource XuiHeaderBg}" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiMuted}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiLineSoft}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+    </Style>
+    <Style Selector="Window.xui DataGridRow">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface}" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+    </Style>
+    <Style Selector="Window.xui DataGridRow:pointerover">
+        <Setter Property="Background" Value="{DynamicResource XuiRowHover}" />
+    </Style>
+    <Style Selector="Window.xui DataGridRow:selected">
+        <Setter Property="Background" Value="{DynamicResource XuiAccentSelectedBrush}" />
+    </Style>
+    <Style Selector="Window.xui DataGridCell">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+    </Style>
+    <Style Selector="Window.xui DataGridCell:focus">
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="Window.xui DataGridColumnHeader /template/ Grid">
+        <Setter Property="Margin" Value="0" />
+    </Style>
+
+    <Style Selector="Button.row-more">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiMuted}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="Padding" Value="6,0" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.row-more:pointerover">
+        <Setter Property="Background" Value="{DynamicResource XuiAccentSelectedBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiAccentBrush}" />
+    </Style>
+
+    <Style Selector="ListBox.group-tabs">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="ListBox.group-tabs ListBoxItem">
+        <Setter Property="Padding" Value="10,5" />
+        <Setter Property="Margin" Value="0,0,4,0" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText2}" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="MinHeight" Value="28" />
+    </Style>
+    <Style Selector="ListBox.group-tabs ListBoxItem:pointerover">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface2}" />
+    </Style>
+    <Style Selector="ListBox.group-tabs ListBoxItem:selected">
+        <Setter Property="Background" Value="{DynamicResource XuiAccentSelectedBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiAccentBrush}" />
+    </Style>
+    <Style Selector="TextBox.xui-input">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiLine}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="7" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="10,5" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+    </Style>
+    <Style Selector="TextBox.xui-input:focus">
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiAccentBrush}" />
+    </Style>
+    <Style Selector="Button.xui-icon">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Padding" Value="7,5" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiMuted}" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.xui-icon:pointerover">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface2}" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+    </Style>
+
+    <Style Selector="Border.xui-pill">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface2}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiLine}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Padding" Value="8,3" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.xui-pill.accent">
+        <Setter Property="Background" Value="{DynamicResource XuiAccentSoftBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiAccentRingBrush}" />
+    </Style>
+    <Style Selector="Border.xui-badge">
+        <Setter Property="Background" Value="{DynamicResource XuiAccentSoftBrush}" />
+        <Setter Property="CornerRadius" Value="5" />
+        <Setter Property="Padding" Value="7,2" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.xui-hero">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface2}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiLineSoft}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="9" />
+    </Style>
+    <Style Selector="Border.xui-stat">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface2}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiLineSoft}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="7" />
+        <Setter Property="Padding" Value="10,6" />
+    </Style>
+    <Style Selector="ComboBox.xui-combo">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiLine}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="7" />
+        <Setter Property="MinHeight" Value="31" />
+        <Setter Property="Height" Value="31" />
+        <Setter Property="Padding" Value="9,0" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="ToggleSwitch.xui-switch">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText2}" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+    <!-- Profile detail drawer (it is reparented into MainWindow's workspace overlay). -->
+    <Style Selector="Button.drawer-danger">
+        <Setter Property="Foreground" Value="{DynamicResource XuiErr}" />
+    </Style>
+    <Style Selector="Border.drawer-pill">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface2}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiLine}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Padding" Value="8,3" />
+    </Style>
+    <Style Selector="Border.drawer-pill TextBlock">
+        <Setter Property="FontSize" Value="10.5" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText2}" />
+    </Style>
+    <Style Selector="Border.drawer-pill.accent">
+        <Setter Property="Background" Value="{DynamicResource XuiAccentSelectedBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Border.drawer-pill.accent TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource XuiAccentBrush}" />
+    </Style>
+    <Style Selector="Border.drawer-stat">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface2}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiLine}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="9,9" />
+    </Style>
+    <Style Selector="TextBlock.drawer-stat-label">
+        <Setter Property="FontSize" Value="10.5" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiMuted}" />
+    </Style>
+    <Style Selector="TextBlock.drawer-stat-value">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+    </Style>
+    <Style Selector="TextBlock.drawer-section">
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiMuted}" />
+        <Setter Property="Margin" Value="0,2,0,0" />
+    </Style>
+    <Style Selector="Border.drawer-row">
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiLineSoft}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+        <Setter Property="Padding" Value="10,7" />
+    </Style>
+    <Style Selector="Border.drawer-row.last">
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="Border.drawer-row TextBlock.field-label">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiMuted}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Border.drawer-row SelectableTextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <!-- Secondary windows share the same palette and control language as the main workspace. -->
+    <Style Selector="Window.xui-dialog TabControl">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="Window.xui-dialog TabItem">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText2}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="Padding" Value="12,7" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Margin" Value="0,0,4,0" />
+        <Setter Property="CornerRadius" Value="7" />
+    </Style>
+    <Style Selector="Window.xui-dialog TabItem:pointerover">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface2}" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+    </Style>
+    <Style Selector="Window.xui-dialog TabItem:selected">
+        <Setter Property="Background" Value="{DynamicResource XuiAccentSelectedBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiAccentBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Window.xui-dialog TextBox">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiLine}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="7" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="9,5" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+    </Style>
+    <Style Selector="Window.xui-dialog TextBox:focus">
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiAccentBrush}" />
+    </Style>
+    <Style Selector="Window.xui-dialog ComboBox">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource XuiLine}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="7" />
+        <Setter Property="MinHeight" Value="31" />
+        <Setter Property="Padding" Value="9,0" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+    </Style>
+    <Style Selector="Window.xui-dialog Menu">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="Window.xui-dialog Menu > MenuItem">
+        <Setter Property="Foreground" Value="{DynamicResource XuiText2}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="10,7" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Window.xui-dialog Menu > MenuItem:pointerover">
+        <Setter Property="Background" Value="{DynamicResource XuiSurface2}" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText}" />
+    </Style>
+    <Style Selector="Window.xui-dialog ToggleSwitch">
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="Foreground" Value="{DynamicResource XuiText2}" />
+    </Style>
+    <Style Selector="Window.xui-dialog HyperlinkButton">
+        <Setter Property="Foreground" Value="{DynamicResource XuiAccentBrush}" />
+    </Style>
+    <Style Selector="Window.xui-dialog HyperlinkButton:pointerover">
+        <Setter Property="Foreground" Value="{DynamicResource XuiAccentHoverBrush}" />
+    </Style>
+</Styles>

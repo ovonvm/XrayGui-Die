@@ -1,0 +1,165 @@
+<UserControl
+    x:Class="v2rayN.Desktop.Views.StatusBarView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    x:DataType="vms:StatusBarViewModel"
+    Design.DataContext="{x:Static dd:DesignData.StatusBar}"
+    mc:Ignorable="d">
+    <Grid Margin="14,9,14,11" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="7">
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="6">
+            <Border Classes="xui-pill">
+                <TextBlock
+                    x:Name="txtInboundDisplay"
+                    FontSize="11"
+                    Foreground="{DynamicResource XuiText2}" />
+            </Border>
+            <Border Classes="xui-pill">
+                <TextBlock
+                    x:Name="txtInboundLanDisplay"
+                    FontSize="11"
+                    Foreground="{DynamicResource XuiMuted}" />
+            </Border>
+        </StackPanel>
+
+        <Border
+            x:Name="currentProfileHit"
+            Grid.Row="1"
+            Classes="xui-hero"
+            Padding="11,7"
+            Cursor="Hand">
+            <Grid ColumnDefinitions="3,*,Auto" ColumnSpacing="10">
+                <Border
+                    Width="3"
+                    Background="{DynamicResource XuiAccentBrush}"
+                    CornerRadius="2" />
+                <StackPanel Grid.Column="1" Spacing="1" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                        <TextBlock
+                            Text="{Binding RunningProfileName}"
+                            FontSize="13"
+                            FontWeight="SemiBold"
+                            Foreground="{DynamicResource XuiText}"
+                            TextTrimming="CharacterEllipsis"
+                            MaxWidth="210" />
+                        <Border Classes="xui-badge" IsVisible="{Binding HasRunningProfile}">
+                            <TextBlock
+                                Text="当前线路"
+                                FontSize="10"
+                                FontWeight="SemiBold"
+                                Foreground="{DynamicResource XuiAccentBrush}" />
+                        </Border>
+                    </StackPanel>
+                    <TextBlock
+                        Text="{Binding RunningProfileDetail}"
+                        FontSize="11"
+                        Foreground="{DynamicResource XuiMuted}"
+                        TextTrimming="CharacterEllipsis"
+                        MaxWidth="280" />
+                </StackPanel>
+                <StackPanel
+                    Grid.Column="2"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center">
+                    <TextBlock
+                        x:Name="txtRunningInfoDisplay"
+                        HorizontalAlignment="Right"
+                        FontSize="11"
+                        Foreground="{DynamicResource XuiText2}" />
+                </StackPanel>
+                <!-- Kept for the existing tray/view-model summary binding; it is not shown in the compact card. -->
+                <TextBlock
+                    x:Name="txtRunningServerDisplay"
+                    IsVisible="False"
+                    Text="{Binding RunningServerDisplay}" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,10,1.2*,10,Auto">
+            <Border Grid.Column="0" Classes="xui-runtime-tile">
+                <StackPanel Spacing="3" VerticalAlignment="Center">
+                    <TextBlock Classes="xui-runtime-label" Text="{x:Static resx:ResUI.menuSystemproxy}" />
+                    <ComboBox
+                        x:Name="cmbSystemProxy"
+                        Classes="xui-combo"
+                        HorizontalAlignment="Stretch"
+                        ToolTip.Tip="{x:Static resx:ResUI.menuSystemproxy}">
+                        <ComboBoxItem Content="{x:Static resx:ResUI.menuSystemProxyClear}" />
+                        <ComboBoxItem Content="{x:Static resx:ResUI.menuSystemProxySet}" />
+                        <ComboBoxItem Content="{x:Static resx:ResUI.menuSystemProxyNothing}" />
+                        <ComboBoxItem Content="{x:Static resx:ResUI.menuSystemProxyPac}" />
+                    </ComboBox>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" Classes="xui-runtime-tile">
+                <StackPanel Spacing="3" VerticalAlignment="Center">
+                    <TextBlock Classes="xui-runtime-label" Text="{x:Static resx:ResUI.menuRouting}" />
+                    <ComboBox
+                        x:Name="cmbRoutings2"
+                        Classes="xui-combo"
+                        HorizontalAlignment="Stretch"
+                        DisplayMemberBinding="{Binding Remarks}"
+                        ItemsSource="{Binding RoutingItems}"
+                        ToolTip.Tip="{x:Static resx:ResUI.menuRouting}" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="4" Classes="xui-runtime-tile">
+                <StackPanel
+                    x:Name="spEnableTun"
+                    MinWidth="96"
+                    Spacing="2"
+                    VerticalAlignment="Center">
+                    <TextBlock
+                        Classes="xui-runtime-label"
+                        Text="{x:Static resx:ResUI.TbEnableTunAs}" />
+                    <ToggleSwitch
+                        x:Name="togEnableTun"
+                        Classes="xui-switch"
+                        Theme="{DynamicResource SimpleToggleSwitch}"
+                        HorizontalAlignment="Left" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid
+            x:Name="statsRow"
+            Grid.Row="3"
+            ColumnDefinitions="*,*"
+            ColumnSpacing="8">
+            <Border Grid.Column="0" Classes="xui-stat">
+                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <Ellipse
+                        Width="5"
+                        Height="5"
+                        Fill="{DynamicResource XuiAccentBrush}"
+                        VerticalAlignment="Center" />
+                    <TextBlock
+                        x:Name="txtSpeedProxyDisplay"
+                        FontSize="11.5"
+                        Foreground="{DynamicResource XuiText2}"
+                        TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Classes="xui-stat">
+                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <Ellipse
+                        Width="5"
+                        Height="5"
+                        Fill="{DynamicResource XuiOk}"
+                        VerticalAlignment="Center" />
+                    <TextBlock
+                        x:Name="txtSpeedDirectDisplay"
+                        FontSize="11.5"
+                        Foreground="{DynamicResource XuiText2}"
+                        TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

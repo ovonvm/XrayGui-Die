@@ -1,0 +1,336 @@
+<Window Classes="xui xui-dialog"
+    x:Class="v2rayN.Desktop.Views.AddGroupServerWindow"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    Title="{x:Static resx:ResUI.TbConfigTypePolicyGroup}"
+    Width="1040"
+    Height="760"
+    MinWidth="900"
+    MinHeight="620"
+    x:DataType="vms:AddGroupServerViewModel"
+    Design.DataContext="{x:Static dd:DesignData.AddGroupServer}"
+    ShowInTaskbar="False"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Grid Margin="24,20,24,16" RowDefinitions="Auto,Auto,*,Auto">
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
+            <TextBlock
+                x:Name="TbHeading"
+                Classes="xui-title"
+                FontSize="22"
+                Text="{x:Static resx:ResUI.TbConfigTypePolicyGroup}" />
+            <TextBlock
+                x:Name="TbDescription"
+                Margin="0,4,0,0"
+                Classes="xui-muted"
+                Text="从订阅分组或自建配置中选择子线路，并设置分组策略。" />
+        </StackPanel>
+
+        <Border
+            Grid.Row="1"
+            Margin="0,0,0,12"
+            Padding="16,12,16,8"
+            Classes="xui-card">
+            <Grid ColumnDefinitions="*,220,Auto" ColumnSpacing="16">
+                <StackPanel Grid.Column="0" Margin="4,0,0,0">
+                    <TextBlock
+                        Classes="xui-label"
+                        Margin="0,0,0,6"
+                        Text="名称" />
+                    <TextBox
+                        x:Name="txtRemarks"
+                        VerticalContentAlignment="Center" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+                    <TextBlock
+                        Margin="0,0,0,6"
+                        Classes="xui-label"
+                        Text="{x:Static resx:ResUI.TbCoreType}" />
+                    <ComboBox
+                        x:Name="cmbCoreType"
+                        HorizontalAlignment="Stretch" />
+                </StackPanel>
+
+                <StackPanel
+                    x:Name="gridPolicyGroup"
+                    Grid.Column="2"
+                    Width="220">
+                    <TextBlock
+                        Margin="0,0,0,6"
+                        Classes="xui-label"
+                        Text="{x:Static resx:ResUI.TbPolicyGroupType}" />
+                    <ComboBox
+                        x:Name="cmbPolicyGroupType"
+                        HorizontalAlignment="Stretch" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border
+            Grid.Row="2"
+            Padding="16,8,16,12"
+            Classes="xui-card">
+            <TabControl
+                x:Name="tabControl"
+                HorizontalContentAlignment="Stretch">
+                <TabItem Header="从订阅添加">
+                    <Grid
+                        Margin="8,16,8,12"
+                        ColumnDefinitions="110,*"
+                        RowDefinitions="Auto,Auto,Auto,Auto">
+                        <TextBlock
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Margin="0,4"
+                            VerticalAlignment="Center"
+                            Classes="xui-label"
+                            Text="{x:Static resx:ResUI.menuSubscription}" />
+                        <ComboBox
+                            x:Name="cmbSubChildItems"
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Width="440"
+                            Margin="0,4"
+                            HorizontalAlignment="Left"
+                            DisplayMemberBinding="{Binding Remarks}"
+                            ItemsSource="{Binding SubItems}" />
+                        <TextBlock
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Margin="0,4,0,12"
+                            Classes="xui-muted"
+                            Text="{x:Static resx:ResUI.TbPolicyGroupSubChildTip}"
+                            TextWrapping="Wrap" />
+
+                        <TextBlock
+                            Grid.Row="2"
+                            Grid.Column="0"
+                            Margin="0,4"
+                            VerticalAlignment="Center"
+                            Classes="xui-label"
+                            Text="{x:Static resx:ResUI.LvFilter}" />
+                        <ComboBox
+                            x:Name="cmbFilter"
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Width="440"
+                            Margin="0,4"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            IsEditable="True" />
+
+                        <Border
+                            Grid.Row="3"
+                            Grid.ColumnSpan="2"
+                            Margin="0,18,0,0"
+                            Padding="12,10"
+                            VerticalAlignment="Top"
+                            Background="{DynamicResource XuiSurface2}"
+                            BorderBrush="{DynamicResource XuiLineSoft}"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                            <TextBlock
+                                Classes="xui-muted"
+                                Text="选择订阅分组并填写正则过滤条件后，切换到“子配置项预览”即可查看自动生成的线路。"
+                                TextWrapping="Wrap" />
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="从自建添加">
+                    <Grid
+                        Margin="8,12,8,4"
+                        RowDefinitions="Auto,*">
+                        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Classes="xui-muted"
+                                Text="选择自建线路加入当前分组；支持多选、排序和删除。"
+                                TextWrapping="Wrap" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                                <Button
+                                    Classes="xui-primary"
+                                    Content="＋ 添加子配置"
+                                    Command="{Binding AddCmd}" />
+                                <Button
+                                    Classes="xui-soft"
+                                    Content="删除"
+                                    Command="{Binding RemoveCmd}" />
+                                <Button
+                                    Classes="xui-soft"
+                                    Content="置顶"
+                                    Command="{Binding MoveTopCmd}" />
+                                <Button
+                                    Classes="xui-soft"
+                                    Content="上移"
+                                    Command="{Binding MoveUpCmd}" />
+                                <Button
+                                    Classes="xui-soft"
+                                    Content="下移"
+                                    Command="{Binding MoveDownCmd}" />
+                                <Button
+                                    Classes="xui-soft"
+                                    Content="置底"
+                                    Command="{Binding MoveBottomCmd}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <DataGrid
+                            x:Name="lstChild"
+                            Grid.Row="1"
+                            Margin="0,12,0,0"
+                            AutoGenerateColumns="False"
+                            Background="Transparent"
+                            CanUserReorderColumns="False"
+                            CanUserResizeColumns="True"
+                            CanUserSortColumns="False"
+                            HeadersVisibility="Column"
+                            IsReadOnly="True"
+                            ItemsSource="{Binding ChildItemsObs}"
+                            SelectionMode="Extended"
+                            x:CompileBindings="False">
+                            <DataGrid.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem x:Name="menuAddChildServer" Header="{x:Static resx:ResUI.menuAddChildServer}" />
+                                    <MenuItem
+                                        x:Name="menuRemoveChildServer"
+                                        Header="{x:Static resx:ResUI.menuRemoveChildServer}"
+                                        InputGesture="Back" />
+                                    <MenuItem
+                                        x:Name="menuSelectAllChild"
+                                        Header="{x:Static resx:ResUI.menuSelectAll}"
+                                        InputGesture="Ctrl+A" />
+                                    <Separator />
+                                    <MenuItem
+                                        x:Name="menuMoveTop"
+                                        Header="{x:Static resx:ResUI.menuMoveTop}"
+                                        InputGesture="T" />
+                                    <MenuItem
+                                        x:Name="menuMoveUp"
+                                        Header="{x:Static resx:ResUI.menuMoveUp}"
+                                        InputGesture="U" />
+                                    <MenuItem
+                                        x:Name="menuMoveDown"
+                                        Header="{x:Static resx:ResUI.menuMoveDown}"
+                                        InputGesture="D" />
+                                    <MenuItem
+                                        x:Name="menuMoveBottom"
+                                        Header="{x:Static resx:ResUI.menuMoveBottom}"
+                                        InputGesture="B" />
+                                </ContextMenu>
+                            </DataGrid.ContextMenu>
+                            <DataGrid.Columns>
+                                <DataGridTextColumn
+                                    Width="125"
+                                    Binding="{Binding ConfigType}"
+                                    Header="{x:Static resx:ResUI.LvServiceType}" />
+                                <DataGridTextColumn
+                                    Width="1.2*"
+                                    Binding="{Binding Remarks}"
+                                    Header="{x:Static resx:ResUI.LvRemarks}" />
+                                <DataGridTextColumn
+                                    Width="1.4*"
+                                    Binding="{Binding Address}"
+                                    Header="{x:Static resx:ResUI.LvAddress}" />
+                                <DataGridTextColumn
+                                    Width="80"
+                                    Binding="{Binding Port}"
+                                    Header="{x:Static resx:ResUI.LvPort}" />
+                                <DataGridTextColumn
+                                    Width="110"
+                                    Binding="{Binding Network}"
+                                    Header="{x:Static resx:ResUI.LvTransportProtocol}" />
+                                <DataGridTextColumn
+                                    Width="100"
+                                    Binding="{Binding StreamSecurity}"
+                                    Header="{x:Static resx:ResUI.LvTLS}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="子配置项预览">
+                    <Grid
+                        Margin="8,12,8,4"
+                        RowDefinitions="Auto,*">
+                        <TextBlock
+                            Classes="xui-muted"
+                            Text="本页按当前订阅分组、别名过滤条件与已选子线路生成预览。"
+                            TextWrapping="Wrap" />
+                        <DataGrid
+                            x:Name="lstPreviewChild"
+                            Grid.Row="1"
+                            Margin="0,12,0,0"
+                            AutoGenerateColumns="False"
+                            Background="Transparent"
+                            CanUserReorderColumns="False"
+                            CanUserResizeColumns="True"
+                            CanUserSortColumns="False"
+                            HeadersVisibility="Column"
+                            IsReadOnly="True"
+                            ItemsSource="{Binding AllProfilePreviewItemsObs}"
+                            SelectionMode="Extended"
+                            x:CompileBindings="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn
+                                    Width="125"
+                                    Binding="{Binding ConfigType}"
+                                    Header="{x:Static resx:ResUI.LvServiceType}" />
+                                <DataGridTextColumn
+                                    Width="1.2*"
+                                    Binding="{Binding Remarks}"
+                                    Header="{x:Static resx:ResUI.LvRemarks}" />
+                                <DataGridTextColumn
+                                    Width="1.4*"
+                                    Binding="{Binding Address}"
+                                    Header="{x:Static resx:ResUI.LvAddress}" />
+                                <DataGridTextColumn
+                                    Width="80"
+                                    Binding="{Binding Port}"
+                                    Header="{x:Static resx:ResUI.LvPort}" />
+                                <DataGridTextColumn
+                                    Width="110"
+                                    Binding="{Binding Network}"
+                                    Header="{x:Static resx:ResUI.LvTransportProtocol}" />
+                                <DataGridTextColumn
+                                    Width="100"
+                                    Binding="{Binding StreamSecurity}"
+                                    Header="{x:Static resx:ResUI.LvTLS}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </Border>
+
+        <Grid Grid.Row="3" Margin="0,14,0,0" ColumnDefinitions="*,Auto">
+            <TextBlock
+                Margin="0,0,16,0"
+                VerticalAlignment="Center"
+                Classes="xui-muted"
+                FontSize="11.5"
+                Text="子配置支持多选；右键菜单中的排序与删除快捷键在列表内生效。"
+                TextWrapping="Wrap" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button
+                    x:Name="btnCancel"
+                    Classes="xui-soft"
+                    MinWidth="88"
+                    Content="{x:Static resx:ResUI.TbCancel}"
+                    IsCancel="True" />
+                <Button
+                    x:Name="btnSave"
+                    Classes="xui-primary"
+                    MinWidth="88"
+                    Content="{x:Static resx:ResUI.TbConfirm}"
+                    IsDefault="True" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

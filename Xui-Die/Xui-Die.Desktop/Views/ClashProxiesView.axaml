@@ -1,0 +1,288 @@
+<UserControl
+    x:Class="v2rayN.Desktop.Views.ClashProxiesView"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:conv="using:v2rayN.Desktop.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dd="clr-namespace:v2rayN.Desktop.DesignData"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:ServiceLib.Models.Dto"
+    xmlns:resx="clr-namespace:ServiceLib.Resx;assembly=ServiceLib"
+    xmlns:vms="clr-namespace:ServiceLib.ViewModels;assembly=ServiceLib"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    x:DataType="vms:ClashProxiesViewModel"
+    Design.DataContext="{x:Static dd:DesignData.ClashProxies}"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <conv:DelayColorConverter x:Key="DelayColorConverter" />
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <Style Selector="Button.clash-btn">
+            <Setter Property="Padding" Value="8,2" />
+            <Setter Property="MinHeight" Value="27" />
+            <Setter Property="Height" Value="27" />
+            <Setter Property="FontSize" Value="11.5" />
+        </Style>
+        <Style Selector="ListBox.clash-groups">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        </Style>
+        <Style Selector="ListBox.clash-groups ListBoxItem">
+            <Setter Property="Padding" Value="8,4" />
+            <Setter Property="Margin" Value="0,0,0,2" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Foreground" Value="{DynamicResource XuiText2}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="ListBox.clash-groups ListBoxItem:pointerover">
+            <Setter Property="Background" Value="{DynamicResource XuiSurfaceHover}" />
+        </Style>
+        <Style Selector="ListBox.clash-groups ListBoxItem:selected">
+            <Setter Property="Background" Value="{DynamicResource XuiAccentSelectedBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource XuiAccentBrush}" />
+        </Style>
+        <Style Selector="ListBox.clash-tiles">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        </Style>
+        <Style Selector="ListBox.clash-tiles ListBoxItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="ListBox.clash-tiles ListBoxItem:pointerover">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="ListBox.clash-tiles ListBoxItem:selected">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="ListBox.clash-tiles ListBoxItem:selected Border.clash-tile">
+            <Setter Property="BorderBrush" Value="{DynamicResource XuiAccentBrush}" />
+            <Setter Property="Background" Value="{DynamicResource XuiAccentSoftBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid Margin="2,2,0,0" RowDefinitions="Auto,*">
+        <Grid
+            Grid.Row="0"
+            Margin="0,0,0,5"
+            ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*,Auto"
+            VerticalAlignment="Center">
+            <TextBlock
+                Grid.Column="0"
+                VerticalAlignment="Center"
+                Classes="xui-label"
+                Text="{x:Static resx:ResUI.menuRulemode}" />
+            <ComboBox
+                x:Name="cmbRulemode"
+                Grid.Column="1"
+                Width="88"
+                Height="27"
+                MinHeight="27"
+                Margin="5,0,10,0"
+                Padding="7,0"
+                Classes="xui-combo"
+                FontSize="11.5">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="x:String">
+                        <TextBlock Text="{Binding}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+            <TextBlock
+                Grid.Column="2"
+                VerticalAlignment="Center"
+                Classes="xui-label"
+                Text="{x:Static resx:ResUI.TbSorting}" />
+            <ComboBox
+                x:Name="cmbSorting"
+                Grid.Column="3"
+                Width="80"
+                Height="27"
+                MinHeight="27"
+                Margin="5,0,8,0"
+                Padding="7,0"
+                Classes="xui-combo"
+                FontSize="11.5">
+                <ComboBoxItem Content="{x:Static resx:ResUI.TbSortingDelay}" />
+                <ComboBoxItem Content="{x:Static resx:ResUI.TbSortingName}" />
+                <ComboBoxItem Content="{x:Static resx:ResUI.TbSortingDefault}" />
+            </ComboBox>
+            <Button
+                x:Name="menuProxiesReload"
+                Grid.Column="4"
+                Classes="xui-soft clash-btn"
+                Content="{x:Static resx:ResUI.menuProxiesReload}"
+                ToolTip.Tip="{x:Static resx:ResUI.menuProxiesReload}" />
+            <Button
+                x:Name="menuGroupProxiesDelaytest"
+                Grid.Column="5"
+                Margin="5,0,0,0"
+                Classes="xui-soft clash-btn"
+                Content="{x:Static resx:ResUI.menuDelaytest}"
+                ToolTip.Tip="{x:Static resx:ResUI.menuDelaytest}" />
+            <StackPanel
+                Grid.Column="7"
+                VerticalAlignment="Center"
+                Orientation="Horizontal"
+                Spacing="5">
+                <TextBlock
+                    VerticalAlignment="Center"
+                    Classes="xui-label"
+                    Text="{x:Static resx:ResUI.TbAutoRefresh}" />
+                <ToggleSwitch
+                    x:Name="togAutoRefresh"
+                    Classes="xui-switch"
+                    Theme="{DynamicResource SimpleToggleSwitch}" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="154,7,*">
+            <Border
+                Grid.Column="0"
+                Padding="3"
+                Background="{DynamicResource XuiSurface2}"
+                BorderBrush="{DynamicResource XuiLineSoft}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <ListBox
+                    x:Name="lstProxyGroups"
+                    Classes="clash-groups"
+                    ItemsSource="{Binding ProxyGroups}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Vertical" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:ClashProxyModel">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    FontSize="12"
+                                    FontWeight="SemiBold"
+                                    Text="{Binding Name}"
+                                    TextTrimming="CharacterEllipsis" />
+                                <TextBlock
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    Margin="4,0,0,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="10"
+                                    Foreground="{DynamicResource XuiMuted}"
+                                    Text="{Binding Type}" />
+                                <TextBlock
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    Grid.ColumnSpan="2"
+                                    Margin="0,1,0,0"
+                                    FontSize="10.5"
+                                    Foreground="{DynamicResource XuiMuted}"
+                                    Text="{Binding Now}"
+                                    TextTrimming="CharacterEllipsis" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ListBox>
+            </Border>
+
+            <Border
+                Grid.Column="2"
+                Padding="4,3,4,3"
+                Background="{DynamicResource XuiSurface2}"
+                BorderBrush="{DynamicResource XuiLineSoft}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <DockPanel>
+                    <TextBlock
+                        DockPanel.Dock="Top"
+                        Margin="3,0,0,3"
+                        Classes="xui-label"
+                        Text="策略节点" />
+                    <ListBox
+                        x:Name="lstProxyDetails"
+                        Classes="clash-tiles"
+                        ItemsSource="{Binding ProxyDetails}">
+                        <ListBox.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem x:Name="menuProxyDelaytest" Header="{x:Static resx:ResUI.menuDelaytest}" />
+                                <MenuItem
+                                    x:Name="menuProxiesSelectActivity"
+                                    Header="{x:Static resx:ResUI.menuProxiesSelectActivity}"
+                                    InputGesture="Enter" />
+                            </ContextMenu>
+                        </ListBox.ContextMenu>
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="models:ClashProxyModel">
+                                <Border
+                                    Width="154"
+                                    Height="43"
+                                    Margin="0,0,5,3"
+                                    Padding="7,4"
+                                    Classes="clash-tile"
+                                    Background="{DynamicResource XuiSurface}"
+                                    BorderBrush="{DynamicResource XuiLineSoft}"
+                                    BorderThickness="1"
+                                    CornerRadius="7">
+                                    <Grid
+                                        ColumnDefinitions="4,*"
+                                        RowDefinitions="Auto,Auto">
+                                        <Border
+                                            Grid.RowSpan="2"
+                                            Width="3"
+                                            Margin="0,1"
+                                            VerticalAlignment="Stretch"
+                                            Background="{DynamicResource XuiAccentBrush}"
+                                            CornerRadius="2"
+                                            IsVisible="{Binding IsActive}" />
+                                        <Grid
+                                            Grid.Column="1"
+                                            ColumnDefinitions="*,Auto"
+                                            ColumnSpacing="4"
+                                            RowDefinitions="Auto,Auto">
+                                            <TextBlock
+                                                Grid.Row="0"
+                                                Grid.Column="0"
+                                                FontSize="12"
+                                                FontWeight="SemiBold"
+                                                Text="{Binding Name}"
+                                                TextTrimming="CharacterEllipsis" />
+                                            <TextBlock
+                                                Grid.Row="0"
+                                                Grid.Column="1"
+                                                Grid.RowSpan="2"
+                                                VerticalAlignment="Center"
+                                                FontSize="11.5"
+                                                FontWeight="SemiBold"
+                                                Foreground="{Binding Path=Delay, Converter={StaticResource DelayColorConverter}}"
+                                                Text="{Binding DelayName}" />
+                                            <TextBlock
+                                                Grid.Row="1"
+                                                Grid.Column="0"
+                                                FontSize="10.5"
+                                                Foreground="{DynamicResource XuiMuted}"
+                                                Text="{Binding Type}" />
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
