@@ -496,6 +496,7 @@ publish_binary() {
 
 write_spec_file() {
   local specfile="$1"
+  local rpm_version="${VERSION//-/~}"
 
   cat > "$specfile" <<'SPEC'
 %global debug_package %{nil}
@@ -589,7 +590,7 @@ install -m0644 %{_builddir}/__PKGROOT__/v2rayn.png %{buildroot}%{_datadir}/icons
 %{_datadir}/icons/hicolor/256x256/apps/v2rayn.png
 SPEC
 
-  sed -i "s/__VERSION__/${VERSION}/g" "$specfile"
+  sed -i "s/__VERSION__/${rpm_version}/g" "$specfile"
   sed -i "s/__PKGROOT__/${PKGROOT}/g" "$specfile"
 }
 
@@ -598,6 +599,7 @@ package_binary() {
   local rid="$2"
   local rpm_target="$3"
   local archdir="$4"
+  local rpm_version="${VERSION//-/~}"
   local pubdir=""
   local workdir=""
   local specfile=""
@@ -635,7 +637,7 @@ package_binary() {
   rpmbuild -ba "$specfile" --target "$rpm_target"
 
   echo "Build done for $short. RPM at:"
-  for f in "${RPM_TOPDIR}/RPMS/${archdir}/v2rayN-${VERSION}-1"*.rpm; do
+  for f in "${RPM_TOPDIR}/RPMS/${archdir}/v2rayN-${rpm_version}-1"*.rpm; do
     [[ -e "$f" ]] || continue
     echo "  $f"
     BUILT_RPMS+=("$f")
