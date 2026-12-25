@@ -50,7 +50,11 @@ jobs:
         path: Xui-Die-${{ env.Target }}-${{ env.Arch }}
     
     - name: Get upstream core bundle
-      run: wget -nv -O "upstream-core-$Target-$Arch.zip" "https://github.com/2dust/v2rayN-core-bin/raw/refs/heads/master/v2rayN-$Target-$Arch.zip"
+      run: |
+        curl --fail --location --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 30 --max-time 900 \
+          -o "upstream-core-$Target-$Arch.zip" \
+          "https://github.com/2dust/v2rayN-core-bin/raw/refs/heads/master/v2rayN-$Target-$Arch.zip"
+        test -s "upstream-core-$Target-$Arch.zip"
     
     - name: Merge upstream core bundle
       run: |
