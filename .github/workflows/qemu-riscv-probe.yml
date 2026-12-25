@@ -1,0 +1,22 @@
+name: qemu-riscv-probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Set up QEMU (riscv64)
+        uses: docker/setup-qemu-action@v4
+        with:
+          platforms: riscv64
+      - name: Probe emulated Debian and Rocky Linux containers
+        shell: bash
+        run: |
+          set -euxo pipefail
+          docker run --rm --platform linux/riscv64 debian:13 bash -lc 'uname -a; cat /etc/os-release | head -3'
+          docker run --rm --platform linux/riscv64 rockylinux/rockylinux:10 bash -lc 'uname -a; cat /etc/os-release | head -3'
