@@ -15,6 +15,7 @@ cp -rf "$OutputPath" "$PackagePath/Xui-Die.app/Contents/MacOS"
 cp -f "$PackagePath/Xui-Die.app/Contents/MacOS/Xui-Die.icns" "$PackagePath/Xui-Die.app/Contents/Resources/AppIcon.icns"
 echo "When this file exists, app will not store configs under this folder" > "$PackagePath/Xui-Die.app/Contents/MacOS/NotStoreConfigHere.txt"
 chmod +x "$PackagePath/Xui-Die.app/Contents/MacOS/Xui-Die"
+chmod +x "$PackagePath/Xui-Die.app/Contents/MacOS/AmazTool"
 
 cat >"$PackagePath/Xui-Die.app/Contents/Info.plist" <<-EOF
 <?xml version="1.0" encoding="UTF-8"?>
