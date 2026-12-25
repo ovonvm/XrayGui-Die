@@ -30,7 +30,7 @@ jobs:
           WORKFLOW: ${{ matrix.workflow }}
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
-          jq -n --arg ref master --arg tag "$RELEASE_TAG" \
+          jq -n --arg ref "$GITHUB_REF_NAME" --arg tag "$RELEASE_TAG" \
             '{ref:$ref,inputs:{release_tag:$tag}}' > payload.json
           curl -fsS -X POST \
             -H "Accept: application/vnd.github.v3+json" \

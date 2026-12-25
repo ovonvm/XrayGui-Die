@@ -195,7 +195,11 @@ git_try_checkout() {
 
   if git rev-parse --git-dir >/dev/null 2>&1; then
     git fetch --tags --force --prune --depth=1 || true
-    git rev-parse "refs/tags/${want}" >/dev/null 2>&1 && ref="$want"
+    if git rev-parse "refs/tags/${want}" >/dev/null 2>&1; then
+      ref="$want"
+    elif git rev-parse "refs/tags/v${want}" >/dev/null 2>&1; then
+      ref="v${want}"
+    fi
 
     if [[ -n "$ref" ]]; then
       echo "[OK] Found ref '${ref}', checking out..."
