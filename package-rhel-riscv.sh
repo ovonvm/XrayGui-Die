@@ -495,7 +495,7 @@ publish_binary() {
 
 write_spec_file() {
   local specfile="$1"
-  local rpm_version="${VERSION//-/~}"
+  local rpm_version="${VERSION//-/\~}"
 
   cat > "$specfile" <<'SPEC'
 %global debug_package %{nil}
@@ -598,7 +598,7 @@ package_binary() {
   local rid="$2"
   local rpm_target="$3"
   local archdir="$4"
-  local rpm_version="${VERSION//-/~}"
+  local rpm_version="${VERSION//-/\~}"
   local pubdir=""
   local workdir=""
   local specfile=""
